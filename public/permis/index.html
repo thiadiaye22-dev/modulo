@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Code de la route facile</title>
+<meta name="claude:search" content="Application pour réviser le code de la route français en français facile. On y apprend tous les principaux panneaux avec un dessin et une explication simple, des leçons par thème, un lexique des mots difficiles, des quiz et un examen blanc de 40 questions. Une voix peut lire chaque texte, une traduction en albanais s'affiche sous le français, et un lien permet de traduire dans d'autres langues. Ressemble à une appli d'auto-école, aux couleurs des panneaux routiers.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#14161a,#eef0f3);--mut:light-dark(#555b66,#a9b0bc);
+--card:light-dark(#f2f4f7,#1a1f28);--line:light-dark(#dde1e7,#2b323e);
+--blue:#1258a8;--blueT:light-dark(#1258a8,#7fb2f0);--red:#d1121f;--redT:light-dark(#c0101c,#ff7a82);--yel:#ffc800;--ok:light-dark(#127a3a,#5fd38d);
+--okbg:light-dark(#e3f5ea,#13321f);--alb:light-dark(#9a1b3c,#ff9fb8);--kobg:light-dark(#fde5e6,#3a1518)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4vw,36px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 .8em}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+svg{display:block}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--blue);color:#fff;box-shadow:0 2px 0 #0002}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--blue);z-index:21}
+nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:14px 12px;min-height:48px;border-bottom:4px solid transparent;display:flex;align-items:center;gap:6px}
+nav a[aria-current]{border-bottom-color:var(--yel)}
+nav .sp{flex:1}
+.vbtn{flex:none;background:#fff2;border:0;color:#fff;border-radius:99px;padding:8px 14px;min-height:40px;font-weight:700;display:flex;gap:6px;align-items:center}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;padding-block:clamp(28px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:19px;max-width:34ch}
+.signs-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
+.signs-art div{filter:drop-shadow(0 6px 8px #0004)}
+.signs-art div:nth-child(2n){transform:translateY(18px)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:14px;padding:12px 20px;min-height:52px;font-weight:700;font-size:18px;background:var(--yel);color:#14161a;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.w{background:#fff;color:var(--blue)}
+.btn.g{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.b{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.signs-art{max-width:380px}}
+
+section.view{padding-block:clamp(24px,4vw,48px)}
+.lead{font-size:19px;color:var(--mut);max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 28px}
+.fact{background:var(--card);border-radius:16px;padding:16px}
+.fact b{display:block;font:800 40px/1 Archivo,sans-serif;color:var(--blueT)}
+.fact.r b{color:var(--redT)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.tile{background:var(--card);border:2px solid transparent;border-radius:18px;padding:18px;text-align:left;display:flex;gap:14px;align-items:center;min-height:96px;color:inherit;text-decoration:none}
+.tile:hover{border-color:var(--blueT)}
+.tile .ic{width:64px;flex:none}
+.tile b{font-size:19px;display:block}
+.tile span{color:var(--mut);font-size:15px}
+
+.settings{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:16px;margin-top:26px}
+.settings label{font-weight:700}
+select,input[type=search]{font-size:16px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 12px}
+input[type=search]{width:100%}
+
+/* panneaux */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:6px 0 16px}
+.chip{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sc{background:var(--card);border:2px solid transparent;border-radius:16px;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative}
+.sc:hover{border-color:var(--blueT)}
+.sc .sv{width:92px;height:92px;display:grid;place-items:center}
+.sc .sv svg{width:100%;height:100%}
+.sc b{font-size:15px;line-height:1.25}
+.sc .k{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center}
+.sc.hid b{visibility:hidden}
+.catT{margin:26px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.catT span{color:var(--mut)}
+
+/* sheet */
+.ov{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:env(safe-area-inset-top,0px) 0 0}
+.sheet{background:var(--bg);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px max(5vw,18px) calc(26px + env(safe-area-inset-bottom,0px))}
+@media(min-width:760px){.ov{align-items:center}.sheet{border-radius:22px}}
+.sheet .big{width:min(220px,60vw);margin:0 auto 14px}
+.sheet .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:3px 12px;background:var(--card);color:var(--mut);margin-bottom:8px}
+.box{border-radius:14px;padding:14px 16px;margin:12px 0;background:var(--card)}
+.box.do{background:light-dark(#fff6d1,#2e2810);border-left:6px solid var(--yel)}
+.box h4{margin:0 0 4px;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.close{float:right;border:0;background:var(--card);border-radius:50%;width:44px;height:44px;font-size:24px;line-height:1}
+.small{font-size:15px;color:var(--mut)}
+.tr{color:var(--blueT);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 6px;gap:6px}
+
+/* lessons */
+details.les{background:var(--card);border-radius:18px;margin:0 0 12px;overflow:hidden}
+details.les summary{list-style:none;display:flex;gap:14px;align-items:center;padding:16px 18px;cursor:pointer;min-height:72px}
+details.les summary::-webkit-details-marker{display:none}
+details.les summary .ic{width:52px;flex:none}
+details.les summary b{font-size:19px}
+details.les summary span{display:block;color:var(--mut);font-size:15px}
+details.les[open] summary{border-bottom:2px solid var(--line)}
+.lb{padding:16px 18px 20px}
+.lb ul{padding-left:1.2em;margin:.2em 0 1em}
+.lb li{margin:.35em 0}
+.lb li::marker{color:var(--redT)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0 16px}
+.nums div{background:var(--bg);border-radius:12px;padding:12px}
+.nums b{display:block;font:800 28px/1.05 Archivo,sans-serif;color:var(--blueT)}
+.mini{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.mini button{border:0;background:var(--bg);border-radius:12px;padding:8px;width:92px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;line-height:1.2}
+.mini svg{width:56px;height:56px}
+.tbl{overflow-x:auto;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--bg);border-radius:12px;overflow:hidden}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--blue);color:#fff}
+td b{color:var(--blueT)}
+
+/* quiz */
+.qwrap{max-width:760px}
+.bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin:10px 0 18px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.qimg{width:min(190px,50vw);margin:0 auto 14px}
+.qtext{font-size:21px;font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;min-height:56px;text-align:left;font-size:18px;display:flex;gap:12px;align-items:center}
+.opt .l{flex:none;width:34px;height:34px;border-radius:9px;background:var(--card);display:grid;place-items:center;font-weight:800}
+.opt[aria-pressed=true]{border-color:var(--blueT)}
+.opt[aria-pressed=true] .l{background:var(--blue);color:#fff}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--redT);background:var(--kobg)}
+.fb{border-radius:14px;padding:14px 16px;margin:10px 0}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--kobg)}
+.fb b.t{font-size:20px;display:block;margin-bottom:4px}
+.score{font:800 72px/1 Archivo,sans-serif;color:var(--blueT)}
+.res{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:99px;padding:6px 14px;font-weight:700}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.ko{background:var(--kobg);color:var(--redT)}
+.err{background:var(--card);border-radius:14px;padding:14px;margin:10px 0;display:flex;gap:12px}
+.err svg{width:54px;height:54px;flex:none}
+
+/* mots */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.word{background:var(--card);border-radius:16px;padding:16px}
+.word b{font-size:20px;color:var(--blueT)}
+.word p{margin:.3em 0}
+.word i{color:var(--mut)}
+.spk{border:0;background:var(--bg);border-radius:10px;min-height:40px;padding:6px 10px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--blueT)}
+.al{display:block;color:var(--alb);font-size:.93em;line-height:1.45;border-left:3px solid var(--alb);padding-left:9px;margin:4px 0 2px}
+.al.i{border:0;padding:0;margin:2px 0 0;font-size:13.5px}
+.sc.hid .al{visibility:hidden}
+.opt .al.i{font-size:15px}
+.albx{border-left:6px solid var(--alb);background:var(--bg)}
+.albx h4{color:var(--alb)}
+.hero .al{color:#ffe08a;border-color:#ffe08a;font-size:17px;max-width:40ch}
+footer{padding-block:28px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
+@media(prefers-reduced-motion:no-preference){.btn,.tile,.sc,.opt{transition:transform .12s,border-color .12s}.btn:active,.opt:active{transform:scale(.98)}}
+</style>
+
+<nav><div class="wrap pad" id="nav">
+<a href="#accueil">Accueil</a><a href="#panneaux">Panneaux</a><a href="#lecons">Leçons</a><a href="#quiz">Quiz</a><a href="#mots">Mots difficiles</a>
+<span class="sp"></span>
+<button class="vbtn" id="albBtn" type="button" aria-pressed="true">Shqip : po</button>
+<button class="vbtn" id="speedBtn" type="button" aria-label="Vitesse de la voix">Voix : normale</button>
+</div></nav>
+
+<main>
+<section class="view" data-view="accueil" style="padding:0">
+ <div class="hero pad"><div class="wrap">
+  <div>
+   <h1>Le code de la route, en français facile</h1>
+   <p>Tous les panneaux importants avec un dessin et une explication simple. Une voix lit les textes pour vous. Des quiz pour vous entraîner.</p>
+   <span class="al" lang="sq" id="heroAl">Kodi rrugor francez, i shpjeguar thjesht. Çdo tekst ka përkthimin në shqip poshtë (me të kuqe). Butoni « Shqip » lart e fsheh ose e shfaq.</span>
+   <div class="cta">
+    <a class="btn" href="#panneaux">Apprendre les panneaux</a>
+    <a class="btn w" href="#quiz">Faire un quiz</a>
+   </div>
+  </div>
+  <div class="signs-art" id="heroArt"></div>
+ </div></div>
+ <div class="pad" style="padding-block:clamp(24px,4vw,48px)"><div class="wrap">
+  <h2>L'examen du code : ce qu'il faut savoir</h2>
+  <p class="lead">L'examen s'appelle « ETG » (examen théorique général). Vous répondez sur un écran, avec un casque. Une voix lit les questions.</p>
+  <div class="facts">
+   <div class="fact"><b>40</b>questions</div>
+   <div class="fact r"><b>35</b>bonnes réponses minimum pour réussir</div>
+   <div class="fact"><b>~30</b>minutes environ</div>
+   <div class="fact"><b>5 ans</b>le code reste valable</div>
+  </div>
+  <h3>Par où commencer ?</h3>
+  <div class="tiles" id="homeTiles"></div>
+  <div class="settings">
+   <label for="lang">Ma langue (pour traduire) :</label>
+   <select id="lang"></select>
+   <span class="small">Sous chaque explication, le lien « Traduire » ouvre Google Traduction dans cette langue.</span>
+  </div>
+  <p class="small" style="margin-top:14px" id="progressLine"></p>
+ </div></div>
+</section>
+
+<section class="view pad" data-view="panneaux" hidden><div class="wrap">
+ <h2>Les panneaux</h2>
+ <p class="lead">Touchez un panneau pour voir l'explication. Retenez d'abord la <b>forme</b> et la <b>couleur</b> : elles donnent déjà le sens.</p>
+ <div class="tools">
+  <div style="flex:1 1 240px"><input type="search" id="sq" placeholder="Chercher un panneau (ex : stop, vélo, 50)" aria-label="Chercher un panneau"></div>
+  <button class="chip" id="guessBtn" aria-pressed="false" type="button">Mode devinette (cacher les noms)</button>
+  <button class="chip" id="todoBtn" aria-pressed="false" type="button">Seulement à revoir</button>
+ </div>
+ <div class="chips" id="catChips"></div>
+ <div id="signList"></div>
+</div></section>
+
+<section class="view pad" data-view="lecons" hidden><div class="wrap">
+ <h2>Les leçons</h2>
+ <p class="lead">Chaque leçon est courte. Lisez, écoutez, puis faites le quiz. Les mots en gras sont importants pour l'examen.</p>
+ <div id="lessonList"></div>
+</div></section>
+
+<section class="view pad" data-view="quiz" hidden><div class="wrap qwrap" id="quizBox"></div></section>
+
+<section class="view pad" data-view="mots" hidden><div class="wrap">
+ <h2>Les mots difficiles</h2>
+ <p class="lead">Les mots de l'examen expliqués simplement. Touchez le haut-parleur pour entendre la prononciation.</p>
+ <input type="search" id="wq" placeholder="Chercher un mot" aria-label="Chercher un mot">
+ <div class="words" id="wordList"></div>
+</div></section>
+</main>
+
+<footer class="pad"><div class="wrap">Pour réviser. Les règles officielles sont sur securite-routiere.gouv.fr et legifrance.gouv.fr. Les dessins des panneaux sont simplifiés.</div></footer>
+<div id="ovl"></div>
+
+<script>
+const ALB={
+c:{danger:["Rrezik","Trekëndësh me buzë të kuqe. Paralajmëron një rrezik. Rreziku është rreth 150 m larg jashtë qytetit, 50 m në qytet. Ngadalësoni."],
+prio:["Përparësi","Këto tabela tregojnë kush kalon i pari në kryqëzime."],
+interdit:["Ndalim","Rreth me buzë të kuqe. Do të thotë: ndalohet."],
+fin:["Fund i ndalimit","Rreth i bardhë me vija të zeza të pjerrëta. Ndalimi ka mbaruar."],
+oblig:["Detyrim","Rreth blu. Do të thotë: duhet ta bëni këtë."],
+indic:["Informacion","Katror ose drejtkëndësh (shpesh blu). Jep një informacion."],
+travaux:["Punime (e verdhë)","Sfond i verdhë: tabelë e përkohshme. Është më e rëndësishme se tabelat e zakonshme."]},
+s:{virD:["Kthesë djathtas","Rruga kthehet djathtas.","Ngadalësoni para kthesës. Qëndroni mirë në të djathtë."],
+virG:["Kthesë majtas","Rruga kthehet majtas.","Ngadalësoni para kthesës. Qëndroni në të djathtë, mos e prisni kthesën."],
+virDD:["Kthesa njëra pas tjetrës","Vijnë disa kthesa. E para është djathtas.","Ngadalësoni. Mos parakaloni: nuk shihet larg."],
+cassis:["Gropë ose gungë","Rruga nuk është e sheshtë: ka një gropë ose një gungë.","Ngadalësoni që të mos hidheni dhe të humbni kontrollin."],
+ralent:["Pengesë shpejtësie (gungë)","Një gungë e ndërtuar në rrugë që ju detyron të ngadalësoni. Shpesh në qytet, pranë shkollave.","Ecni ngadalë, rreth 30 km/h."],
+retr:["Rrugë e ngushtuar","Rruga bëhet më e ngushtë nga të dyja anët.","Ngadalësoni. Nëse vjen një automjet përballë, lëreni të kalojë nëse duhet."],
+retrD:["Rrugë e ngushtuar nga e djathta","Rruga bëhet më e ngushtë nga ana e djathtë.","Ngadalësoni dhe lëvizni pak majtas me kujdes."],
+glis:["Rrugë e rrëshqitshme","Rruga mund të rrëshqasë: shi, baltë, vaj, gjethe, akull.","Ngadalësoni. Frenoni butë. Pa lëvizje të vrullshme."],
+pont:["Urë e lëvizshme","Ura mund të ngrihet për të kaluar një anije.","Ngadalësoni. Ndaloni nëse ura ngrihet (drita, barriera)."],
+pnB:["Kalim hekurudhor me barriera","Mund të kalojë treni. Ka barriera që mbyllen.","Ngadalësoni. Mos ndaloni kurrë mbi binarë. Nëse dritat e kuqe pulsojnë ose barrierat lëvizin: ndaloni."],
+pnSB:["Kalim hekurudhor pa barriera","Mund të kalojë treni. NUK ka barrierë.","Ngadalësoni shumë, shikoni majtas dhe djathtas. Treni ka gjithmonë përparësi."],
+tram:["Kalim i tramvajit","Binarët e tramvajit kalojnë rrugën.","Tramvaji ka pothuajse gjithmonë përparësi. Shikoni mirë."],
+enfants:["Kujdes, fëmijë","Vend me shumë fëmijë: shkollë, kënd lojërash.","Ngadalësoni. Një fëmijë mund të kalojë pa parë."],
+pietonsD:["Vendkalim për këmbësorë (paralajmërim)","Më tej ka një vendkalim për këmbësorë.","Ngadalësoni. Nëse një këmbësor do të kalojë, ndaloni."],
+autres:["Rreziqe të tjera","Një rrezik që nuk ka vizatim të veçantë. Shpesh një tabelë e vogël poshtë shpjegon (p.sh. « aksident »).","Ngadalësoni dhe shikoni mirë."],
+animD:["Kafshë shtëpiake","Mund të kalojnë lopë, dele.","Ngadalësoni. Mos i bini borisë pranë kafshëve."],
+animS:["Kafshë të egra","Mund të kalojnë drerë, derra të egër (sidomos në mbrëmje dhe natën).","Ngadalësoni. Nëse kalon një kafshë, frenoni fort duke mbajtur drejt. Mos e ktheni timonin me vrull."],
+descente:["Tatëpjetë e rrezikshme","Rruga zbret shumë (këtu 10 %).","Përdorni marsh të ulët (3 ose 2) për të frenuar me motor. Mos frenoni gjatë gjithë kohës."],
+feuxD:["Semafor","Më tej ka semafor (i kuq, portokalli, jeshil).","Përgatituni të ndaloni."],
+'2sens':["Qarkullim në të dy kahet","Pas një rruge njëkahëshe, tani makinat vijnë edhe përballë.","Qëndroni mirë në të djathtë."],
+pierres:["Rënie gurësh","Gurë mund të bien nga mali mbi rrugë.","Ngadalësoni dhe shikoni rrugën përpara."],
+quai:["Skelë ose breg","Rruga arrin buzë ujit (lumë, port).","Ngadalësoni. Kujdes të mos bini në ujë."],
+cycl:["Dalje çiklistësh","Biçikleta mund të dalin nga e djathta ose nga e majta.","Ngadalësoni dhe shikoni biçikletat."],
+vent:["Erë anësore","Era mund të fryjë fort nga ana (urë, luginë).","Mbajeni mirë timonin. Ngadalësoni. Kujdes kur parakaloni një kamion."],
+avion:["Avionë në lartësi të ulët","Avionë kalojnë shumë poshtë (pranë aeroportit). Zhurma mund t'ju befasojë.","Qëndroni të qetë dhe të përqendruar."],
+prioD:["Përparësi nga e djathta","Në kryqëzimin e ardhshëm, makinat që vijnë nga E DJATHTA juaj kalojnë para jush.","Ngadalësoni, shikoni djathtas dhe lërini të kalojnë."],
+prioP:["Keni përparësi (në kryqëzimin e ardhshëm)","Vetëm në kryqëzimin e ardhshëm, ju kaloni të parët.","Mbani shpejtësi të kujdesshme: një shofer tjetër mund të gabojë."],
+cedez:["Jepni përparësi","Trekëndësh i përmbysur. Duhet t'i lini të tjerët të kalojnë në kryqëzim.","Ngadalësoni. Ndaloni vetëm nëse vjen dikush. Nëse rruga është e lirë, mund të kaloni pa ndaluar."],
+stop:["Stop","Ndalim i detyrueshëm te vija e bardhë, pastaj lini të kalojnë të gjithë.","Ndaloni PLOTËSISHT (rrotat të palëvizura), edhe nëse nuk vjen askush. Shikoni, pastaj nisuni."],
+rp:["Rrugë me përparësi","Jeni në një rrugë me përparësi: në kryqëzime kaloni para të tjerëve.","Megjithatë, mbetuni të kujdesshëm."],
+rpFin:["Fund i rrugës me përparësi","Nuk keni më përparësi.","Në kryqëzimin e ardhshëm kujdes: shpesh përparësi nga e djathta, ose një tabelë tjetër."],
+giratoire:["Rrethrrotullim","Po vjen një rrethrrotullim.","Zakonisht u jepni përparësi makinave që janë tashmë në rrethrrotullim (në të majtën tuaj). Ndizni sinjalin djathtas për të dalë."],
+sensInvC:["Jepni përparësi automjeteve përballë","Kalim i ngushtë. Makinat që vijnë PËRBALLË kalojnë të parat.","Prisni derisa kalimi të jetë i lirë."],
+sensInvP:["Keni përparësi ndaj automjeteve përballë","Kalim i ngushtë. JU kaloni të parët.","Kaloni me kujdes."],
+sensInt:["Ndalohet hyrja","Ndalohet të hyni në këtë rrugë nga kjo anë.","Mos hyni. Merrni një rrugë tjetër."],
+circInt:["Ndalohet qarkullimi","Ndalohet për të gjitha automjetet, në të dy kahet.","Mos hyni me automjet."],
+tgInt:["Ndalohet kthimi majtas","Në kryqëzimin e ardhshëm nuk mund të ktheheni majtas.","Shkoni drejt ose djathtas."],
+tdInt:["Ndalohet kthimi djathtas","Në kryqëzimin e ardhshëm nuk mund të ktheheni djathtas.","Shkoni drejt ose majtas."],
+demiTour:["Ndalohet kthimi mbrapsht (U)","Ndalohet të ktheheni prapa.","Vazhdoni dhe gjeni një vend tjetër për t'u kthyer."],
+depInt:["Ndalohet parakalimi","Ndalohet parakalimi i automjeteve me motor (përveç atyre me dy rrota).","Qëndroni pas makinës para jush."],
+depIntPL:["Ndalohet parakalimi për kamionët","Kamionët (mbi 3,5 ton) nuk kanë të drejtë të parakalojnë. Makinat po.","Nëse jeni me makinë, kjo tabelë nuk është për ju."],
+statInt:["Ndalohet parkimi","Ndalohet ta lini makinën të parkuar këtu. Ndalimi i shkurtër (për të zbritur dikë) lejohet.","Mund të ndaloni pak duke qëndruar pranë automjetit. Mos e lini të parkuar."],
+arretInt:["Ndalohet ndalimi dhe parkimi","Ndalohet parkimi DHE ndalohet ndalimi, qoftë edhe një sekondë.","Mos ndaloni fare këtu."],
+v50:["Kufizim shpejtësie (50)","Ndalohet të ecni mbi 50 km/h.","Shikoni shpejtësimatësin. Mos kaloni 50."],
+v30:["Kufizim shpejtësie (30)","Ndalohet të ecni mbi 30 km/h.","Ecni ngadalë."],
+v90:["Kufizim shpejtësie (90)","Ndalohet të ecni mbi 90 km/h në këtë rrugë. Pa këtë tabelë, kufiri jashtë qytetit është 80 km/h.","Mos kaloni 90 km/h. Shofer i ri: maksimumi 80 km/h."],
+moteurInt:["Ndalohet për automjetet me motor","Ndalohen makinat, motoçikletat dhe skuterët.","Mos hyni me automjet me motor."],
+plInt:["Ndalohet për kamionët e mallrave","Ndalohen automjetet që transportojnë mallra (shpesh me peshën e shënuar poshtë).","Për një makinë të zakonshme: mund të kaloni."],
+pietInt:["Ndalohet për këmbësorët","Njerëzit në këmbë nuk mund të kalojnë këtu.",""],
+cycInt:["Ndalohet për biçikletat","Biçikletat nuk mund të kalojnë këtu.",""],
+haut:["Lartësi e kufizuar","Ndalohet për automjetet më të larta se 3,5 m (urë, tunel).","Për makinë të zakonshme: asnjë problem. Kujdes me autokaravan ose rimorkio të lartë."],
+poids:["Peshë e kufizuar","Ndalohet për automjetet që peshojnë mbi 5,5 ton.","Një makinë peshon rreth 1,5 ton: mund të kaloni."],
+klaxon:["Ndalohet boria","Ndalohet përdorimi i borisë (sinjali zanor).","Përdoreni borinë vetëm në rrezik të menjëhershëm."],
+dist70:["Distancë minimale","Mbani të paktën 70 m mes jush dhe automjetit përpara (shpesh në tunele).","Mos iu afroni shumë."],
+finTout:["Fund i të gjitha ndalimeve","Ndalimet e mëparshme kanë mbaruar.","Kufiri i shpejtësisë kthehet në kufirin normal të rrugës."],
+fin50:["Fund i kufizimit 50","Kufiri 50 km/h ka mbaruar.","Ktheheni te shpejtësia normale e rrugës (p.sh. 80 km/h)."],
+finDep:["Fund i ndalimit të parakalimit","Mund të parakaloni përsëri (nëse vijat në rrugë e lejojnë).","Parakaloni vetëm kur është pa rrezik."],
+oD:["Detyrim kthimi djathtas","Duhet të ktheheni djathtas.","Ndizni sinjalin djathtas dhe kthehuni."],
+oG:["Detyrim kthimi majtas","Duhet të ktheheni majtas.","Ndizni sinjalin majtas dhe kthehuni."],
+oTD:["Detyrim për të shkuar drejt","Duhet të vazhdoni drejt.","Mos u ktheni."],
+oTDD:["Drejt ose djathtas","Mund të shkoni drejt ose djathtas. Jo majtas.",""],
+contD:["Anashkalim nga e djathta","Kaloni në të djathtë të pengesës (shpesh një ishull në mes).","Kaloni nga ana e shigjetës."],
+contG:["Anashkalim nga e majta","Kaloni në të majtë të pengesës.","Kaloni nga ana e shigjetës."],
+oCyc:["Korsi e detyrueshme për biçikleta","Rrugë e rezervuar për biçikletat. Biçikletat duhet ta përdorin.","Me makinë: ndalohet të ecni ose të parkoni aty."],
+oPiet:["Shteg i detyrueshëm për këmbësorë","Shteg i rezervuar për njerëzit në këmbë.","Me makinë: ndalohet."],
+vmin:["Shpejtësi minimale","Duhet të ecni TË PAKTËN 30 km/h (përveç trafikut ose rrezikut).","Mos ecni më ngadalë se numri."],
+chaines:["Zinxhirë dëbore të detyrueshëm","Dëborë: zinxhirët në rrota janë të detyrueshëm.","Vendosni zinxhirët para se të vazhdoni (përveç gomave dimërore të lejuara)."],
+oCycFin:["Fund i korsisë së detyrueshme për biçikleta","Korsia e detyrueshme për biçikleta ka mbaruar.","Biçikletat kthehen në rrugë: kini kujdes."],
+parking:["Parkim","Vend ku mund të parkoni.","Parkoni brenda vendeve."],
+sensU:["Rrugë njëkahëshe","Makinat ecin vetëm në një kah, atë të shigjetës.","Askush nuk vjen përballë. Mund të parkoni majtas nëse lejohet."],
+impasse:["Rrugë pa dalje","Rrugë pa dalje. Është e mbyllur në fund.","Hyni vetëm nëse shkoni në këtë rrugë."],
+pietonsI:["Vendkalim për këmbësorë","Këtu ka vendkalim për këmbësorë (vijat e bardha).","Këmbësori që kalon ose që do të kalojë ka përparësi. Ndaloni."],
+vcons:["Shpejtësi e këshilluar","Ju këshillohet të ecni me 70 km/h. Nuk është e detyrueshme.","Ndiqni këshillën: jepet për sigurinë tuaj."],
+surel:["Pengesë shpejtësie (këtu)","Gunga ose platforma është këtu.","Ecni ngadalë."],
+auto:["Autostradë","Fillimi i autostradës.","Shpejtësia maksimale 130 km/h (110 kur bie shi, 110 për shoferët e rinj). Ndalohen këmbësorët, biçikletat, skuterët 50 cm³ dhe traktorët."],
+autoFin:["Fund i autostradës","Autostrada ka mbaruar.","Ngadalësoni: shpejtësia ulet (shpesh 110 ose 80 km/h)."],
+express:["Rrugë me hyrje të rregulluar (rrugë ekspres)","Rrugë e shpejtë vetëm për automjete me motor, si një autostradë e vogël.","Ndalohen këmbësorët dhe biçikletat. Nëse korsitë janë të ndara: 110 km/h (100 në shi dhe për shoferët e rinj)."],
+expressFin:["Fund i rrugës me hyrje të rregulluar","Rruga ekspres ka mbaruar.","Përshtatni shpejtësinë me rrugën e re."],
+agglo:["Hyrje në qytet (zonë e banuar)","Po hyni në një qytet ose fshat. (Emri këtu është shembull.)","Shpejtësia maksimale 50 km/h, edhe nëse nuk shihni tabelë tjetër."],
+aggloFin:["Dalje nga qyteti","Po dilni nga qyteti.","Kufiri 50 km/h ka mbaruar. Jashtë qytetit: zakonisht 80 km/h."],
+zone30:["Zonë 30","Të gjitha rrugët e kësaj zone kanë kufi 30 km/h.","Ecni maksimumi 30 km/h. Biçikletat mund të ecin në të dy kahet."],
+zone30Fin:["Fund i zonës 30","Zona 30 ka mbaruar.","Në qytet, kufiri bëhet përsëri 50 km/h (përveç tabelës tjetër)."],
+trav:["Punime","Punëtorë po punojnë në rrugë.","Ngadalësoni. Respektoni tabelat e verdha dhe personat që bëjnë shenja."],
+travRetr:["Rrugë e ngushtuar (punime)","Për shkak të punimeve, rruga është më e ngushtë.","Ngadalësoni."],
+travAutres:["Rreziqe të tjera (të përkohshme)","Një rrezik i përkohshëm (aksident, trafik…).","Ngadalësoni dhe jini gati të ndaloni."]},
+l:[
+["Shpejtësitë maksimale","Sa km/h sipas rrugës dhe motit",`<p>Shpejtësia maksimale ndryshon sipas <b>rrugës</b>, <b>motit</b> dhe <b>patentës</b> suaj (shofer i ri = patentë provuese).</p><ul><li>Autostradë: <b>130</b> mot i thatë, <b>110</b> shi, <b>110</b> shofer i ri.</li><li>Rrugë me 2 korsi të ndara (ekspres): <b>110</b> / <b>100</b> shi / <b>100</b> shofer i ri.</li><li>Rrugë të tjera jashtë qytetit: <b>80</b> / <b>70</b> shi / <b>80</b> shofer i ri.</li><li>Në qytet: <b>50</b>.</li><li>Disa rrugë kanë tabelën <b>90</b>: 90 me mot të thatë, 80 në shi, 80 për shoferin e ri.</li><li><b>Mjegull</b>: nëse shihni më pak se <b>50 metra</b>, maksimumi <b>50 km/h kudo</b>, edhe në autostradë.</li><li>Në autostradë, në korsinë e majtë, duhet të ecni <b>të paktën 80 km/h</b> kur moti është i mirë.</li><li>Shpejtësia maksimale nuk është detyrim: ecni <b>më ngadalë</b> nëse ka rrezik (natë, dëborë, shumë njerëz).</li></ul>`],
+["Përparësitë","Kush kalon i pari në kryqëzime",`<p>Rregulli bazë në Francë: <b>përparësi nga e djathta</b>. Nëse nuk ka tabelë ose semafor, makina që vjen nga e <b>djathta</b> juaj kalon e para.</p><ul><li><b>Jepni përparësi</b> (trekëndësh i përmbysur): i lini të kalojnë. Ndaloni vetëm nëse vjen dikush.</li><li><b>Stop</b>: ndalim i plotë i detyrueshëm te vija, gjithmonë. Pastaj i lini të kalojnë.</li><li><b>Rrethrrotullim</b>: zakonisht makinat që janë brenda kalojnë para jush.</li><li>Kur dilni nga një parking, garazh ose rrugë dheu, i lini të kalojnë të gjithë.</li><li><b>Policia, zjarrfikësit, ambulanca</b> me dritë blu dhe sirenë: lërini të kalojnë (shtyhuni djathtas, ndaloni nëse duhet).</li><li><b>Tramvaji</b> ka pothuajse gjithmonë përparësi.</li><li>Në qytet, kur një <b>autobus</b> ndez sinjalin për t'u nisur nga stacioni, lëreni të niset.</li></ul>`],
+["Semaforët dhe polici","I kuq, portokalli, jeshil, që pulson",`<ul><li><b>Jeshil</b>: mund të kaloni, nëse kryqëzimi është i lirë (mos e bllokoni kryqëzimin).</li><li><b>Portokalli i ndezur</b>: ndaloni. Përveç kur jeni shumë afër dhe frenimi është i rrezikshëm.</li><li><b>I kuq</b>: ndalim i detyrueshëm te vija. Kalimi me të kuq = 4 pikë më pak.</li><li><b>Portokalli që pulson</b>: mund të kaloni, por ngadalë. Respektoni tabelat dhe përparësinë.</li><li><b>Shigjetë portokalli që pulson</b> pranë dritës së kuqe: mund të shkoni në drejtimin e shigjetës, duke u dhënë përparësi këmbësorëve dhe të tjerëve.</li></ul><p><b>Polici</b> është më i fortë se semaforët dhe tabelat:</p><ul><li>Polic <b>përballë ose me shpinë</b>: ndaloni.</li><li>Polic <b>në profil</b> (anash): mund të kaloni.</li><li>Polic me <b>krahun lart</b>: kujdes, ndalim për të gjithë (përveç atyre që janë tashmë në kryqëzim).</li></ul>`],
+["Vijat në rrugë","E vazhduar, e ndërprerë, e verdhë",`<ul><li><b>Vijë e vazhduar</b> (pa hapësira): ndalohet ta prekni ose ta kaloni.</li><li><b>Vijë e ndërprerë</b> (vija me hapësira): mund ta kaloni për të parakaluar ose për t'u kthyer, nëse është pa rrezik.</li><li>Vijë e ndërprerë me <b>hapësira më të vogla</b>: kujdes, së shpejti vjen vija e vazhduar. Mos filloni parakalim.</li><li><b>Shigjeta kthimi</b> (shigjeta të pjerrëta në mes të rrugës): kthehuni shpejt djathtas, vjen vija e vazhduar.</li><li><b>Vija e stopit</b> (e gjerë dhe e vazhduar): ndalim i plotë këtu. <b>Vija e dhënies së përparësisë</b> (me ndërprerje): ndaloni këtu vetëm nëse vjen dikush.</li><li><b>Vijat e verdha</b>: shenja të përkohshme (punime). Janë më të forta se vijat e bardha.</li><li>Vijë e verdhë në buzë të trotuarit: <b>e vazhduar</b> = ndalohet ndalimi dhe parkimi; <b>e ndërprerë</b> = ndalohet parkimi.</li><li><b>Korsia e emergjencës</b> (djathtas në autostradë): vetëm për defekt ose emergjencë.</li></ul>`],
+["Parakalimi","Kur lejohet dhe kur ndalohet",`<p>Parakalohet <b>nga e majta</b>. Më parë: shikoni pasqyrën, <b>këndin e vdekur</b> (ktheni kokën), ndizni sinjalin.</p><ul><li>Mund të parakaloni <b>nga e djathta</b> vetëm kur automjeti përpara kthehet majtas (dhe ka ndezur sinjalin), ose një tramvaj.</li><li><b>Ndalohet parakalimi</b>: vijë e vazhduar, kthesë pa dukshmëri, maja e një të përpjete, kryqëzim ku nuk keni përparësi, tabela « ndalohet parakalimi ».</li><li>Lini hapësirë anash për një <b>biçikletë</b> ose <b>këmbësor</b>: <b>1 metër në qytet</b>, <b>1,5 metër jashtë qytetit</b>.</li><li>Kur dikush ju parakalon: mos e shtoni shpejtësinë, shtyhuni djathtas.</li></ul>`],
+["Distanca e sigurisë dhe e ndalimit","Mbani hapësirë përpara",`<p>Duhet të lini <b>të paktën 2 sekonda</b> mes jush dhe automjetit përpara.</p><p><b>Këshillë</b>: automjeti përpara kalon pranë një peme. Thoni « një krokodil, dy krokodilë ». Nuk duhet të arrini te pema para se të mbaroni.</p><ul><li>Në autostradë: <b>2 vija</b> të vijës së djathtë.</li><li><b>Distanca e ndalimit</b> = distanca gjatë kohës së reagimit (rreth 1 sekondë) + distanca e frenimit.</li><li>Llogaritje e lehtë në rrugë të thatë: <b>(shpejtësia ÷ 10) × (shpejtësia ÷ 10)</b>. 50 km/h ≈ 25 m; 90 km/h ≈ 81 m; 130 km/h ≈ 169 m.</li><li>Në rrugë të lagur: rreth <b>1,5 herë më gjatë</b>.</li><li><b>Lodhja</b>, <b>alkooli</b>, <b>telefoni</b> e zgjasin kohën e reagimit: distanca e ndalimit bëhet më e gjatë.</li></ul>`],
+["Alkool, drogë, lodhje, telefon","Shoferi dhe gjendja e tij",`<ul><li>Alkooli maksimal në gjak: <b>0,5 g/L</b> (patentë normale) = <b>0,25 mg/L</b> në ajrin e nxjerrë.</li><li>Shofer i ri: <b>0,2 g/L</b> = në praktikë <b>asnjë gotë</b>.</li><li>Mbi 0,8 g/L: është <b>vepër penale</b> (gjykatë, burg i mundshëm, patenta pezullohet).</li><li>Vetëm <b>koha</b> e ul alkoolin. Kafeja, uji i ftohtë ose ushqimi nuk ndryshojnë asgjë.</li><li><b>Droga</b> (kanabis…): ndalohet të ngisni, edhe me sasi të vogël.</li><li><b>Ilaçet</b> me piktogram në kuti: <b>e verdhë</b> (niveli 1) jini të kujdesshëm; <b>portokalli</b> (niveli 2) pyesni mjekun; <b>e kuqe</b> (niveli 3) mos ngisni.</li><li><b>Telefoni</b>: ndalohet ta mbani në dorë, ndalohen kufjet. Gjobë dhe <b>3 pikë</b> më pak.</li><li><b>Lodhja</b>: bëni pushim çdo <b>2 orë</b>. Nëse ju flihet: ndaloni dhe flini 15-20 minuta.</li></ul>`],
+["Patenta me pikë","12 pikë, patentë provuese",`<ul><li>Në fillim keni <b>6 pikë</b> (patentë provuese). Maksimumi është <b>12 pikë</b>.</li><li>Patentë provuese: <b>3 vjet</b> (2 vjet me ngarje të shoqëruar).</li><li>Çdo vit pa shkelje fitoni pikë: <b>+2 në vit</b> (+3 me ngarje të shoqëruar).</li><li>Gjatë patentës provuese, <b>disku « A »</b> është i detyrueshëm pas makinës.</li><li>Shembuj pikësh të humbura: telefon në dorë <b>3</b>, pa rrip sigurimi <b>3</b>, drita e kuqe <b>4</b>, stop <b>4</b>, alkool mes 0,5 dhe 0,8 g/L <b>6</b>.</li><li>0 pikë = patenta anulohet.</li></ul>`],
+["Ndalimi dhe parkimi","Ndalim, parkim, ndalime",`<ul><li><b>Ndalimi</b>: makina ndalon për pak kohë, shoferi mbetet në timon ose shumë pranë (p.sh. për të zbritur dikë).</li><li><b>Parkimi</b>: makina lihet e parkuar, shoferi largohet.</li><li>Ndalohet ndalimi ose parkimi: mbi <b>vendkalim këmbësorësh</b>, mbi <b>trotuar</b>, në korsi biçikletash, në stacion autobusi, para hyrjes së garazhit, mbi urë, në kthesë, në korsinë e emergjencës.</li><li>Më shumë se <b>7 ditë</b> në të njëjtin vend = parkim abuziv (makina mund të çohet në depozitë).</li><li>Vendet për persona me aftësi të kufizuara: vetëm me kartën zyrtare.</li></ul>`],
+["Autostrada","Hyrja, ngarja, defekti",`<ul><li>Për të hyrë: në <b>korsinë e hyrjes</b>, shtoni shpejtësinë si të tjerët. Duhet t'u <b>jepni përparësi</b> automjeteve që janë tashmë në autostradë.</li><li>Ecni në korsinë e <b>djathtë</b>. Korsitë majtas janë për parakalim.</li><li>Ndalohet: marshi mbrapa, kthimi prapa, ndalimi në korsinë e emergjencës pa emergjencë.</li><li>Ndalohen: këmbësorët, biçikletat, skuterët 50 cm³, traktorët.</li><li><b>Defekt</b>: ndizni dritat e rrezikut, vishni <b>jelekun e verdhë para se të dilni</b>, dilni nga ana e djathtë, kaloni pas barrierës mbrojtëse. Telefononi nga kolona portokalli (çdo 2 km) ose <b>112</b>.</li><li>Trafik i bllokuar përpara: ndizni dritat e rrezikut për të paralajmëruar të tjerët.</li></ul>`],
+["Nata, shiu, mjegulla","Dritat e makinës dhe moti",`<ul><li><b>Dritat e pozicionit</b>: për t'u parë, jo për të parë. Vetëm ato nuk mjaftojnë natën.</li><li><b>Dritat e shkurtra</b>: natën në qytet, dhe kur vjen makinë përballë ose kur ndiqni një makinë.</li><li><b>Dritat e gjata</b>: natën jashtë qytetit, kur nuk ka njeri përpara ose përballë. Ato verbojnë të tjerët.</li><li><b>Drita e mjegullës pas</b>: vetëm me <b>mjegull</b> ose <b>dëborë</b>. Kurrë për shi (verbon).</li><li><b>Akuaplanim</b>: me shumë ujë, gomat nuk e prekin më rrugën. Mos frenoni fort, mos ktheni timonin, hiqeni këmbën ngadalë.</li><li><b>Dëborë / akull</b>: ecni shumë ngadalë, me marsh të lartë (3), pa lëvizje të vrullshme.</li></ul>`],
+["Përdoruesit e tjerë të rrugës","Këmbësorë, biçikleta, motorë, kamionë",`<ul><li><b>Këmbësori</b> ka përparësi kur është tashmë në rrugë ose kur tregon se do të kalojë te vendkalimi.</li><li><b>Fëmijët</b>, <b>të moshuarit</b> dhe personat me shkop të bardhë ose qen udhërrëfyes janë më të brishtët: shumë kujdes.</li><li><b>Biçikletat dhe motorët</b> janë të vegjël: nuk shihen mirë. Shikoni <b>këndin e vdekur</b> para se të ktheheni ose të ndërroni korsi.</li><li><b>Kamionët</b> dhe <b>autobusët</b> kanë kënde të vdekura të mëdha: nëse nuk e shihni pasqyrën e tyre, shoferi nuk ju sheh.</li><li>Para se të hapni derën, shikoni pas: mund të vijë një biçikletë.</li></ul>`],
+["Ndihma e parë","Mbro, njofto, ndihmo",`<p>Para një aksidenti, mbani mend <b>P-A-S</b> (në frëngjisht: Protéger, Alerter, Secourir):</p><ul><li><b>Mbroni</b>: parkoni pas aksidentit, dritat e rrezikut, jeleku i verdhë, trekëndëshi të paktën <b>30 m</b> larg. Mos pini duhan.</li><li><b>Njoftoni</b>: telefononi ndihmën. Thoni: ku jeni (vendi i saktë), çfarë ndodhi, sa të plagosur ka, gjendjen e tyre. Mos e mbyllni telefonin të parët.</li><li><b>Ndihmoni</b>: qëndroni me të plagosurit, flisni me ta, mbulojini.</li><li>Numrat: <b>112</b> urgjencë (gjithë Evropa), <b>15</b> SAMU (mjek), <b>17</b> policia, <b>18</b> zjarrfikësit, <b>114</b> me SMS (persona që nuk dëgjojnë).</li><li>Mos e lëvizni të plagosurin, përveç rrezikut të menjëhershëm (zjarr…).</li><li><b>Kurrë</b> mos ia hiqni <b>kaskën</b> një motoristi.</li><li>I plagosur që nuk përgjigjet por <b>merr frymë</b>: vendoseni në <b>PLS</b> (pozicion anësor sigurie, në krah).</li><li>Nuk merr frymë: telefononi, bëni <b>masazh kardiak</b> dhe përdorni <b>defibrilator</b> nëse ka.</li><li>Gjakon shumë: <b>shtypni fort</b> plagën.</li></ul>`],
+["Makina dhe pajisjet","Gomat, dritat paralajmëruese, kontrolli",`<ul><li>Të detyrueshme në makinë: <b>jeleku i verdhë</b> (pranë dorës) dhe <b>trekëndëshi</b>.</li><li>Gomat: thellësia minimale <b>1,6 mm</b>. Kontrolloni presionin kur gomat janë <b>të ftohta</b>.</li><li>Dritat në panel: <b>e kuqe</b> = rrezik, ndaloni shpejt; <b>portokalli</b> = problem, shkoni së shpejti në servis; <b>jeshile ose blu</b> = informacion.</li><li><b>Kontrolli teknik</b>: hera e parë 4 vjet pas blerjes së re, pastaj çdo 2 vjet.</li><li>Kontrolloni shpesh: vajin, lëngun e frenave, lëngun ftohës, lëngun e xhamave, llambat.</li></ul>`],
+["Pasagjerët dhe fëmijët","Rripi i sigurimit, karrigia e fëmijës",`<ul><li><b>Rripi i sigurimit</b> është i detyrueshëm për të gjithë, para dhe pas.</li><li>Shoferi është përgjegjës nëse një pasagjer <b>nën 18 vjeç</b> nuk ka rripin.</li><li>Fëmijët nën <b>10 vjeç</b>: karrige makine e përshtatur për peshën dhe gjatësinë, pas.</li><li>Foshnja përpara: vetëm në karrige <b>me shpinë nga rruga</b> dhe me <b>airbag të çaktivizuar</b>.</li><li>Kurrë mos lini fëmijë ose kafshë vetëm në makinë (nxehtësia).</li><li>Bagazhet e rënda duhet të jenë të lidhura mirë ose në bagazh.</li></ul>`],
+["Ekologjia dhe ngarja ekonomike","Më pak karburant, më pak ndotje",`<ul><li><b>Parashikoni</b>: shikoni larg përpara, hiqeni këmbën herët në vend që të frenoni fort.</li><li>Kaloni shpejt në marshin më të lartë. Shmangni përshpejtimet e vrullshme.</li><li>Goma të fryra mirë = më pak karburant.</li><li>Kondicioneri dhe gjërat mbi çati (kuti, biçikleta) rrisin konsumin.</li><li>Fikni motorin nëse prisni gjatë.</li><li>Vinjeta <b>Crit'Air</b> tregon nëse makina ndot shumë. Është e detyrueshme në disa qytete.</li></ul>`],
+["Si zhvillohet provimi","Këshilla për ditën e provimit",`<ul><li>Ka <b>40 pyetje</b>. Duhen <b>35 përgjigje të sakta</b> minimumi.</li><li>Çdo pyetje ka foto ose video. Ndonjëherë ka <b>disa përgjigje të sakta</b>: duhet t'i shënoni të gjitha.</li><li>Keni rreth <b>20 sekonda</b> për pyetje. Nuk mund të ktheheni prapa.</li><li>Teoria e kaluar vlen <b>5 vjet</b> për provimin praktik.</li><li>Merrni një dokument identiteti të vlefshëm dhe ftesën.</li><li>Pyetjet lexohen në frëngjisht: mësoni mirë fjalët frënge (skeda « Mots difficiles »).</li><li><b>Këshillë</b>: lexoni ngadalë çdo përgjigje. Shikoni mirë foton: tabelat, vijat, pasqyrat, këmbësorët.</li></ul>`]],
+q:[
+["Në kryqëzimin e ardhshëm, kush kalon i pari?",["Unë","Automjetet që vijnë nga e djathta ime","Automjetet që vijnë nga e majta ime"],"Kjo tabelë paralajmëron përparësi nga e djathta. I lini të kalojnë ata që vijnë nga e djathta."],
+["Te tabela stop, duhet:",["Të ngadalësoj vetëm nëse vjen makinë","Të ndaloj plotësisht te vija, gjithmonë","T'i bie borisë"],"Te stopi, ndalimi është GJITHMONË i detyrueshëm, edhe nëse rruga është bosh."],
+["Te tabela « jepni përparësi », rruga është e lirë. Mund:",["Të kaloj pa ndaluar","Duhet patjetër të ndaloj"],"Me « jepni përparësi », ndalon vetëm nëse vjen dikush. Nëse është e lirë, kalon."],
+["Kaloj këtë tabelë. Shpejtësia ime maksimale është:",["30 km/h","50 km/h","70 km/h"],"Hyrje në qytet = maksimumi 50 km/h, përveç tabelës tjetër."],
+["Bie shi. Në autostradë, shpejtësia ime maksimale është:",["130 km/h","110 km/h","90 km/h"],"Në autostradë: 130 me mot të thatë, 110 në shi."],
+["Jam shofer i ri (patentë provuese). Në autostradë, me mot të mirë, ec maksimumi:",["130 km/h","110 km/h","100 km/h"],"Shofer i ri: maksimumi 110 km/h në autostradë."],
+["Ka mjegull të dendur: shoh 40 metra. Në rrugë jashtë qytetit, shpejtësia maksimale është:",["80 km/h","70 km/h","50 km/h"],"Kur shihni më pak se 50 m, shpejtësia maksimale është 50 km/h kudo."],
+["Kam patentë prej 1 viti. Alkooli im maksimal është:",["0,5 g/L gjak","0,2 g/L gjak","0,8 g/L gjak"],"Patentë provuese: 0,2 g/L. Në praktikë: asnjë gotë alkool."],
+["Për të ulur alkoolin në gjak, duhet:",["Të pi një kafe","Të pres (kohë)","Të ha shumë"],"Vetëm koha e ul alkoolin."],
+["Në timon, mund të telefonoj:",["Me telefonin në dorë","Me kufje","Jo, duhet të ndaloj në një vend të lejuar"],"Telefoni në dorë dhe kufjet ndalohen. Ndaloni në një vend të sigurt për të telefonuar."],
+["Semafori bëhet portokalli. Jam larg. Duhet:",["Të shtoj shpejtësinë","Të ndaloj","T'i bie borisë"],"Portokalli i ndezur = ndalon, përveç kur je shumë afër për të ndaluar pa rrezik."],
+["Portokallia pulson. Duhet:",["Të ndaloj patjetër","Të kaloj me kujdes duke respektuar përparësitë","Të kaloj shpejt"],"Portokalli që pulson = semafor i prishur ose i fikur natën: kalon me kujdes dhe respekton përparësitë."],
+["Një polic është përballë meje. Duhet:",["Të ndaloj","Të kaloj"],"Polic përballë ose me shpinë = ndalim. Polic në profil = kaloj."],
+["Arrij në një rrethrrotullim me tabelën « jepni përparësi ». Kush kalon i pari?",["Unë","Makinat që janë tashmë në rrethrrotullim"],"Makinat që janë tashmë në rreth kalojnë para jush."],
+["Për të dalë nga rrethrrotullimi, ndez:",["Sinjalin majtas","Sinjalin djathtas","Asgjë"],"Ndizet sinjali djathtas për të dalë."],
+["Mund të parakaloj nga e djathta:",["Një makinë që kthehet majtas dhe ka ndezur sinjalin","Një makinë të ngadaltë në autostradë","Kurrë"],"Parakalohet nga e majta. Nga e djathta: vetëm automjet që kthehet majtas, ose tramvaj."],
+["Parakaloj një çiklist jashtë qytetit. Lë anash të paktën:",["50 cm","1 m","1,5 m"],"1 m në qytet, 1,5 m jashtë qytetit."],
+["Ndalohet parakalimi:",["Në kthesë pa dukshmëri","Në majë të një të përpjete","Kur ka vijë të vazhduar","Në vijë të drejtë me vijë të ndërprerë"],"Kthesë, majë e të përpjetës, vijë e vazhduar: parakalimi ndalohet. Me vijë të ndërprerë dhe dukshmëri të mirë, është i mundur."],
+["Distanca minimale e sigurisë me makinën përpara është:",["1 sekondë","2 sekonda","5 sekonda"],"Minimumi 2 sekonda."],
+["Në shi, distanca për të ndaluar:",["Është më e shkurtër","Është e njëjtë","Është më e gjatë"],"Në rrugë të lagur, distanca e ndalimit është rreth 1,5 herë më e gjatë."],
+["Me këtë tabelë, mund:",["Të parkoj dhe të largohem","Të ndaloj pak për të zbritur dikë","Asgjë"],"Ndalohet parkimi (një vijë): ndalimi i shkurtër lejohet."],
+["Me këtë tabelë, mund:",["Të ndaloj pak","Të parkoj","As të ndaloj, as të parkoj"],"Kryq i kuq = ndalohet ndalimi DHE parkimi."],
+["Kjo tabelë do të thotë:",["Rrugë njëkahëshe","Ndalohet hyrja: nuk mund të hyj","Rrugë e mbyllur për këmbësorët"],"Rreth i kuq me vijë të bardhë = ndalohet hyrja."],
+["Kjo tabelë do të thotë:",["Ndalohet hyrja","Rrugë njëkahëshe: të gjithë ecin në të njëjtin kah","Detyrim kthimi"],"Katror blu me shigjetë = rrugë njëkahëshe (informacion)."],
+["Jam në rrugë me këtë tabelë. Në kryqëzime:",["Kam përparësi","Lë të kalojnë nga e djathta"],"Rombi i verdhë = rrugë me përparësi."],
+["Kjo tabelë do të thotë:",["Fund i rrugës me përparësi","Rrugë me përparësi","Ndalohet kalimi"],"Rombi me vijë = fund i rrugës me përparësi."],
+["Një këmbësor pret në buzë të vendkalimit dhe do të kalojë. Duhet:",["Të kaloj shpejt para tij","Të ndaloj që ta lë të kalojë","T'i bie borisë"],"Këmbësori që tregon se do të kalojë ka përparësi."],
+["Ka një aksident. Me radhë, duhet:",["Njoftoj, Mbroj, Ndihmoj","Mbroj, Njoftoj, Ndihmoj","Ndihmoj, Mbroj, Njoftoj"],"P-A-S: Mbro, Njofto, Ndihmo."],
+["Numri evropian i urgjencës është:",["112","911","114"],"112 punon në gjithë Evropën. 15 SAMU, 17 policia, 18 zjarrfikësit."],
+["Një motorist i plagosur është në tokë me kaskë. Unë:",["Ia heq kaskën","Ia lë kaskën","I jap të pijë"],"Kurrë nuk ia heqim kaskën motoristit. Nuk i japim të pijë."],
+["Një i plagosur nuk përgjigjet por merr frymë. E vendos:",["Në këmbë","Ulur","Në pozicion anësor sigurie (PLS)"],"Pa ndjenja por merr frymë = PLS, në krah."],
+["Kam defekt në autostradë. Duhet:",["Të vesh jelekun e verdhë para se të dal","Të qëndroj në makinë","Të ndez dritat e rrezikut","Të kaloj pas barrierës mbrojtëse"],"Dritat e rrezikut, jeleku para se të dalësh, dil djathtas, qëndro pas barrierës, telefono."],
+["Në autostradë, mund të bëj marsh mbrapa:",["Po, nëse më ka ikur dalja","Jo, kurrë"],"Marshi mbrapa dhe kthimi prapa ndalohen në autostradë."],
+["Në korsinë e hyrjes në autostradë:",["Kam përparësi","U jap përparësi automjeteve në autostradë","Shtoj shpejtësinë për të arritur shpejtësinë e të tjerëve"],"Shton shpejtësinë në korsinë e hyrjes dhe u jep përparësi atyre që janë tashmë në autostradë."],
+["Drita e mjegullës pas përdoret:",["Kur bie shi","Kur ka mjegull","Kur bie dëborë"],"Drita e mjegullës pas: mjegull ose dëborë. Kurrë për shi."],
+["Natën vjen një makinë përballë. Ndez:",["Dritat e gjata","Dritat e shkurtra","Vetëm dritat e pozicionit"],"Dritat e shkurtra që të mos verbosh tjetrin."],
+["Thellësia minimale e vijave të gomave është:",["0,5 mm","1,6 mm","5 mm"],"Minimumi 1,6 mm."],
+["Ndizet një dritë e kuqe në panel. Unë:",["Vazhdoj normalisht","Ndaloj sa më shpejt të jetë e mundur","Shtoj shpejtësinë"],"E kuqe = rrezik: ndaloni shpejt, në vend të sigurt."],
+["Një fëmijë 6 vjeç udhëton në makinë. Ai duhet të jetë:",["Në prehrin e një të rrituri","Në karrige makine të përshtatur","Vetëm me rripin e të rriturit"],"Nën 10 vjeç: karrige makine e përshtatur."],
+["Pasagjeri im 15 vjeç nuk e lidh rripin. Kush është përgjegjës?",["Ai","Unë, shoferi"],"Për pasagjer nën 18 vjeç, përgjegjës është shoferi."],
+["Me patentë provuese, filloj me:",["12 pikë","6 pikë","0 pikë"],"Shoferi i ri fillon me 6 pikë."],
+["Dritat e kuqe pulsojnë te kalimi hekurudhor. Unë:",["Kaloj shpejt","Ndaloj","I bie borisë për të paralajmëruar trenin"],"Drita të kuqe që pulsojnë te kalimi hekurudhor = ndalim i detyrueshëm. Po vjen treni."],
+["Zakonisht, tramvaji:",["Ka përparësi","Duhet të më lërë të kaloj"],"Tramvaji ka pothuajse gjithmonë përparësi."],
+["Dëgjoj sirenë dhe shoh dritë blu pas meje. Unë:",["Vazhdoj normalisht","I lehtësoj kalimin (shtyhem djathtas)","Shtoj shpejtësinë që të mbetem përpara"],"Automjetet e urgjencës kanë përparësi: lërini të kalojnë."],
+["Ndihem i lodhur në timon. Duhet:",["Të hap dritaren dhe të vazhdoj","Të ndaloj dhe të pushoj","Të vë muzikën fort"],"E vetmja zgjidhje kundër lodhjes: ndalo dhe pusho."],
+["Një kuti ilaçesh ka piktogram të kuq (niveli 3). Unë:",["Mund të ngas","Nuk duhet të ngas"],"Niveli 3 (i kuq) = mos ngisni."],
+["Për të konsumuar më pak karburant:",["Parashikoj dhe frenoj më pak","Ec gjatë me marshin e parë","Mbaj gomat të fryra mirë"],"Parashiko, ndërro shpejt marshet, goma të fryra: konsumon më pak."],
+["Para një kthese, ngadalësoj:",["Para se të hyj në kthesë","Në mes të kthesës"],"Ngadalësohet PARA kthesës, në vijë të drejtë."],
+["Në një tatëpjetë të gjatë, unë:",["Vë marshin në boshllëk (neutral)","Përdor marsh të ulët (frenim me motor)","Frenoj pa ndalim"],"Frenim me motor me marsh të ulët. Kurrë në neutral."],
+["Me këtë tabelë, në kryqëzimin e ardhshëm mund:",["Të kthehem majtas","Të shkoj drejt","Të kthehem djathtas"],"Ndalohet kthimi majtas. Drejt dhe djathtas lejohen."],
+["Kjo tabelë ndalon:",["Kthimin mbrapsht (U)","Kthimin majtas","Parkimin"],"Shigjeta në formë U me vijë = ndalohet kthimi mbrapsht."],
+["Kjo tabelë e rrumbullakët blu është:",["Një detyrim","Një ndalim","Një këshillë"],"Rreth blu = detyrim. Këtu: kthehu djathtas."],
+["Tabela katrore blu me « 70 » do të thotë:",["Duhet të ec të paktën 70 km/h","Shpejtësi e këshilluar 70 km/h","Ndalohet mbi 70 km/h"],"Katror blu = informacion: është këshillë, jo detyrim."],
+["Tabela e rrumbullakët blu me « 30 » do të thotë:",["Shpejtësi maksimale 30 km/h","Shpejtësi minimale 30 km/h","Zonë 30"],"Rreth blu = detyrim: ec të paktën 30 km/h."],
+["Në zonë 30, shpejtësia ime maksimale është:",["20 km/h","30 km/h","50 km/h"],"Zonë 30: maksimumi 30 km/h në të gjitha rrugët e zonës."],
+["Dal nga qyteti. Në rrugë të zakonshme (pa tabelë tjetër), moti është i mirë. Shpejtësia ime maksimale është:",["50 km/h","80 km/h","90 km/h"],"Jashtë qytetit, pa tabelë: 80 km/h."],
+["Në rrugë me 2 korsi të ndara me ndarëse në mes, bie shi. Shpejtësia ime maksimale është:",["110 km/h","100 km/h","80 km/h"],"110 km/h me mot të thatë, 100 km/h në shi."],
+["Jam shofer i ri. Në rrugë me tabelën 90, ec maksimumi:",["90 km/h","80 km/h","70 km/h"],"Shofer i ri: maksimumi 80 km/h në këto rrugë."],
+["Në autostradë, parakaloj:",["Nga e majta","Nga e djathta","Nga korsia e emergjencës"],"Parakalohet gjithmonë nga e majta. Korsia e emergjencës është vetëm për urgjenca."],
+["Më ka ikur dalja në autostradë. Unë:",["Bëj marsh mbrapa në korsinë e emergjencës","Vazhdoj deri te dalja tjetër","Ndaloj dhe kthehem mbrapsht"],"Vazhdon deri te dalja tjetër. Marshi mbrapa dhe kthimi mbrapsht ndalohen."],
+["Ka trafik të bllokuar përpara në autostradë. Për të paralajmëruar shoferët pas, ndez:",["Dritat e gjata","Dritat e rrezikut","Dritën e mjegullës pas"],"Dritat e rrezikut për të sinjalizuar ngadalësim të menjëhershëm ose trafik."],
+["Kam defekt në rrugë. Trekëndëshin e vendos:",["Menjëherë pas makinës","Të paktën 30 m larg, nga ana ku vijnë makinat","Përpara makinës"],"Trekëndëshi vendoset të paktën 30 m larg, nga ana ku vijnë makinat, me jelekun veshur."],
+["Jelekun e verdhë duhet ta vesh:",["Para se të dal nga makina","Pasi të vendos trekëndëshin","Vetëm natën"],"Jeleku vishet PARA se të dalësh, ditën dhe natën."],
+["Telefonoj ndihmën. Duhet të them:",["Vendin e saktë të aksidentit","Numrin e të plagosurve","Markën e makinave"],"E rëndësishme: ku, çfarë, sa të plagosur dhe gjendja e tyre."],
+["Një i plagosur gjakon shumë nga krahu. Unë:",["Shtyp fort plagën","I jap të pijë","E bëj të ecë"],"Për të ndaluar gjakun: shtyp fort plagën."],
+["Një makinë e aksidentuar fillon të digjet, një i plagosur është brenda. A mund ta lëviz?",["Po, është rrezik i menjëhershëm","Jo, kurrë"],"I plagosuri lëvizet vetëm kur ka rrezik të menjëhershëm (zjarr…)."],
+["Një këmbësor po kalon rrugën jashtë vendkalimit. Unë:",["I bie borisë","E lë të kalojë","Kaloj pas tij pa ngadalësuar"],"Këmbësori që është tashmë në rrugë ka përparësi, edhe jashtë vendkalimit."],
+["Një top rrokulliset në rrugë para meje. Mendoj:",["Një fëmijë mund të vrapojë pas tij","Asgjë të veçantë"],"Topi shpesh paralajmëron një fëmijë: ngadalësoni, jini gati të frenoni."],
+["Një person me shkop të bardhë do të kalojë. Unë:",["Ndaloj dhe e lë të kalojë","I bie borisë për ta paralajmëruar","Kaloj shpejt"],"Shkopi i bardhë tregon person të verbër ose me shikim të dobët: ndaloni."],
+["Dua të kthehem djathtas. Një çiklist ecën drejt në të djathtën time. Unë:",["Kthehem shpejt para tij","E lë të kalojë më parë","I bie borisë"],"Shikoni këndin e vdekur dhe lëreni çiklistin që shkon drejt të kalojë."],
+["Me makinë, në korsinë e biçikletave mund:",["Të eci","Të parkoj","As të eci, as të parkoj"],"Korsia e biçikletave = vetëm për biçikleta."],
+["Ec pas një kamioni dhe nuk ia shoh pasqyrat. Kjo do të thotë:",["Shoferi nuk më sheh","Gjithçka është mirë"],"Nëse nuk ia shihni pasqyrat, jeni në këndin e tij të vdekur. Lini më shumë distancë."],
+["Në qytet, një autobus ndez sinjalin për t'u nisur nga stacioni. Unë:",["E lë të niset","Shtoj shpejtësinë për të kaluar para"],"Në qytet, duhet ta lini autobusin të niset nga stacioni."],
+["Me këtë tabelë, vjen një makinë përballë në kalimin e ngushtë. Unë:",["Kaloj i pari","E lë të kalojë"],"Shigjeta e kuqe nga ana ime = u jap përparësi atyre përballë."],
+["Me këtë tabelë, në kalimin e ngushtë:",["Kam përparësi","Jap përparësi"],"Katror blu me shigjetën time të bardhë = kaloj i pari."],
+["Me këtë tabelë, vetëm në kryqëzimin e ardhshëm:",["Kam përparësi","U jap përparësi atyre nga e djathta"],"Kjo tabelë jep përparësi vetëm për NJË kryqëzim."],
+["Dal nga një parking për të hyrë në rrugë. Unë:",["Kam përparësi","I lë të kalojnë të gjithë"],"Kur del nga parkingu, garazhi ose rruga e dheut, u jep përparësi të gjithëve."],
+["Semafori është jeshil, por makina para meje është bllokuar në mes të kryqëzimit. Unë:",["Përparoj gjithsesi","Pres para vijës","I bie borisë"],"Nuk hyn në kryqëzim nëse rrezikon ta bllokosh."],
+["Polici ngre krahun lart. Unë:",["Ndaloj","Vazhdoj"],"Krahu lart = ndalim për të gjithë, përveç atyre që janë tashmë në kryqëzim."],
+["Semafori është i kuq, por polici më bën shenjë të kaloj. Unë:",["Dëgjoj policin dhe kaloj","Qëndroj i ndaluar se drita është e kuqe"],"Urdhrat e policit janë më të forta se semaforët dhe tabelat."],
+["Në rrugë ka vija të bardha dhe vija të verdha. Ndjek:",["Vijat e bardha","Vijat e verdha"],"Vijat e verdha = punime. Ato zëvendësojnë vijat e bardha."],
+["Vija në mes të rrugës është e vazhduar. A mund ta kaloj për të parakaluar?",["Po, nëse rruga është e lirë","Jo"],"Vija e vazhduar = ndalohet ta kalosh."],
+["Shoh shigjeta të bardha të pjerrëta në mes të rrugës. Kjo do të thotë:",["Vjen vija e vazhduar, kthehem djathtas","Mund të parakaloj"],"Shigjetat e kthimit paralajmërojnë vijën e vazhduar."],
+["Para se të parakaloj, duhet:",["Të shikoj pasqyrën","Të shikoj këndin e vdekur","Të ndez sinjalin majtas","T'i bie borisë"],"Pasqyra, këndi i vdekur, sinjali: gjithmonë para parakalimit."],
+["Një makinë po më parakalon. Unë:",["Shtoj shpejtësinë","Mbaj shpejtësinë ose ngadalësoj dhe shtyhem djathtas"],"Ndalohet të shtosh shpejtësinë kur të parakalojnë."],
+["Mund të parkoj:",["Mbi vendkalimin e këmbësorëve","Mbi trotuar","Në një vend parkimi të lejuar"],"Vendkalimi dhe trotuari: ndalohet parkimi."],
+["Makina ime është parkuar në të njëjtin vend në rrugë prej 8 ditësh. Kjo është:",["E lejuar","Parkim abuziv"],"Më shumë se 7 ditë në të njëjtin vend = parkim abuziv."],
+["Ka një vijë të verdhë të vazhduar në buzë të trotuarit. Mund:",["Të ndaloj","Të parkoj","As të ndaloj, as të parkoj"],"Vija e verdhë e vazhduar = ndalohet ndalimi dhe parkimi."],
+["Para se të hap derën nga ana e rrugës:",["Shikoj pas (pasqyrën dhe këndin e vdekur)","E hap shpejt"],"Mund të vijë biçikletë ose motor: shikoni para se të hapni."],
+["Largohem nga makina. Duhet:",["Të fik motorin","Të tërheq frenën e dorës","Të lë çelësin brenda"],"Motori i fikur, frena e dorës e tërhequr, makina e mbyllur me çelës."],
+["Është nxehtë. E lë fëmijën vetëm në makinë 10 minuta:",["Është e mundur nëse dritaret janë pak të hapura","Kurrë: është shumë e rrezikshme"],"Në makinë në diell, temperatura rritet shumë shpejt."],
+["Vendos karrige foshnje « me shpinë nga rruga » përpara. Duhet:",["Të çaktivizoj airbagun e pasagjerit","Ta lë airbagun aktiv"],"Me karrige foshnje përpara me shpinë nga rruga, airbagu i pasagjerit duhet çaktivizuar."],
+["Kam pirë 2 gota para 30 minutash. Ndihem mirë. Unë:",["Mund të ngas","Nuk ngas: pres ose bëj alkooltest"],"Të ndihesh mirë nuk do të thotë të kesh më pak se 0,5 g/L. Kur ke dyshim, mos ngit."],
+["Bëj një udhëtim të gjatë me makinë. Bëj pushim:",["Çdo 2 orë","Çdo 5 orë","Vetëm kur arrij"],"Një pushim rreth çdo 2 orë."],
+["GPS-i është në mbajtëse. Unë:",["E rregulloj duke ngarë","E rregulloj para nisjes ose kur jam i ndaluar"],"GPS-i rregullohet para nisjes ose kur makina është e ndaluar."],
+["Bie shumë shi. Makina duket sikur noton dhe timoni bëhet i lehtë. Kjo është:",["Akuaplanim","Akull (ngricë)"],"Akuaplanim: hiqeni këmbën ngadalë, mos frenoni fort, mbajeni timonin drejt."],
+["Është ftohtë në mëngjes (nën 3 °C). Në rrugë mund të ketë:",["Akull","Akuaplanim"],"Në mot të ftohtë, kujdes nga akulli, sidomos mbi ura dhe në hije."],
+["Natën më verbojnë fenerët e një makine përballë. Unë:",["Shikoj buzën e djathtë të rrugës dhe ngadalësoj","Ndez edhe unë dritat e gjata"],"Shikoni djathtas (buzën e rrugës) dhe ngadalësoni. Mos u përgjigjni me dritat e gjata."],
+["Ndizet një dritë portokalli në panel. Unë:",["Ndaloj menjëherë në rrugë","Vazhdoj dhe shkoj së shpejti në servis"],"Portokalli = problem për t'u rregulluar së shpejti. E kuqe = ndalo shpejt."],
+["Kontrolloj presionin e gomave:",["Kur gomat janë të ftohta","Menjëherë pas një udhëtimi të gjatë"],"Presioni kontrollohet kur gomat janë të ftohta."],
+["Kontrolli teknik i një makine të blerë të re bëhet herën e parë:",["Pas 1 viti","Pas 4 vjetësh","Kurrë"],"Hera e parë pas 4 vjetësh, pastaj çdo 2 vjet."],
+["Vinjeta Crit'Air tregon:",["Nëse makina ndot shumë apo pak","Që makina është e siguruar"],"Crit'Air i klasifikon automjetet sipas ndotjes."],
+["Me patentë provuese, duhet të vendos pas makinës:",["Diskun « A »","Një ngjitëse « L »","Asgjë"],"Disku « A » është i detyrueshëm gjatë patentës provuese."],
+["Ngas me telefonin në dorë. Humbas:",["1 pikë","3 pikë","6 pikë"],"Telefon në dorë = 3 pikë më pak."],
+["Në mal, në rrugë të ngushtë me pjerrësi, takoj një automjet dhe është e vështirë të kalojmë. Zakonisht, automjeti që ZBRET duhet:",["Të shkojë mbrapa nëse duhet","Të kalojë i pari"],"Në mal, automjeti që zbret duhet të manovrojë (të shkojë mbrapa) për të lënë atë që ngjitet, përveç kur është më e lehtë për tjetrin."],
+["Ka trafik. Nëse përparoj, makina do të mbetet mbi binarët e kalimit hekurudhor. Unë:",["Përparoj mbi binarë","Pres para kalimit hekurudhor"],"Mos hyni kurrë mbi binarë nëse nuk mund të dilni në anën tjetër."],
+["Në autostradë, ec normalisht:",["Në korsinë e djathtë","Në korsinë e mesit","Në korsinë e majtë"],"Ecet në të djathtë. Korsitë e tjera janë për parakalim."],
+["Në autostradë ndalohen:",["Këmbësorët","Biçikletat","Skuterët 50 cm³","Motoçikletat e mëdha"],"Këmbësorët, biçikletat, skuterët (50 cm³) dhe traktorët ndalohen. Motoçikletat e mëdha lejohen."],
+["Moti është i mirë. Në autostradë, në korsinë e majtë, duhet të ec të paktën:",["50 km/h","80 km/h","110 km/h"],"Korsia e majtë, me mot të mirë: minimumi 80 km/h."],
+["Në autostradë, për të mbajtur distancë të mirë me automjetin përpara, lë të paktën:",["1 vijë të vijës së djathtë","2 vija të vijës së djathtë"],"2 vija të vijës anësore (rreth 2 sekonda ose më shumë)."],
+["Mund të ndaloj në korsinë e emergjencës:",["Për të telefonuar","Në rast defekti","Për të pushuar"],"Vetëm në rast defekti ose urgjence. Për të pushuar: një zonë pushimi."],
+["Në autostradë, kolonat portokalli të thirrjes së urgjencës janë rreth çdo:",["500 m","2 km","10 km"],"Rreth çdo 2 km. Mund të telefononi edhe 112."],
+["Me defekt në autostradë, pasagjerët e mi:",["Qëndrojnë në makinë","Dalin nga e djathta dhe shkojnë pas barrierës"],"Të gjithë dalin nga ana e djathtë me jelek dhe qëndrojnë pas barrierës mbrojtëse."],
+["Për të dalë nga autostrada:",["Ngadalësoj fort në korsinë e djathtë para daljes","Ndez sinjalin djathtas, pastaj ngadalësoj në korsinë e daljes"],"Sinjali, hyj në korsinë e daljes, pastaj ngadalësoj në atë korsi, jo më parë."],
+["Në autostradë ndihem i lodhur. Unë:",["Ndaloj në një zonë pushimi","Ndaloj në korsinë e emergjencës"],"Për të pushuar përdoren zonat e pushimit ose të shërbimit."],
+["Në korsinë e hyrjes ka shumë makina në autostradë. Unë:",["Futem me forcë","Përshtat shpejtësinë dhe pres një hapësirë të lirë për t'u futur"],"Futesh në një hapësirë të lirë, pa i detyruar të tjerët të frenojnë."],
+["Arrij i pari në një aksident. Gjëja e parë:",["Mbroj: parkoj dhe ndez dritat e rrezikut","Nxjerr të plagosurit nga makinat"],"Fillimisht mbro, që të mos ndodhë një aksident i dytë."],
+["Për të mbrojtur vendin e aksidentit, parkoj makinën:",["Para aksidentit, në mes të rrugës","Pas aksidentit, jashtë rrugës"],"Parkon pas aksidentit, jashtë rrugës, që të mos krijosh rrezik të ri."],
+["Për të njoftuar ndihmën, mund të telefonoj:",["112","15","18","114 me SMS nëse nuk mund të flas"],"112, 15 (SAMU), 18 (zjarrfikësit) dhe 114 me SMS: të gjithë këta numra punojnë."],
+["Në telefon me ndihmën, e mbyll telefonin:",["I pari, kur kam thënë gjithçka","Kur ndihma më thotë ta mbyll"],"Prisni që ndihma ta mbyllë: mund të kenë ende pyetje."],
+["Një i plagosur nuk merr frymë. Unë:",["E vendos në PLS","Telefonoj ndihmën dhe filloj masazhin kardiak","Pres pa bërë asgjë"],"Pa frymëmarrje: njofto, bëj masazh zemre, përdor defibrilator."],
+["Një defibrilator mund ta përdorë:",["Kushdo: ai shpjegon me zë çfarë të bësh","Vetëm mjeku"],"Defibrilatori flet dhe shpjegon çfarë të bësh: kushdo mund ta përdorë."],
+["Një i plagosur është i vetëdijshëm dhe ka ftohtë. Unë:",["E mbuloj dhe flas me të","I jap alkool që të ngrohet"],"E mbulojmë të plagosurin dhe e qetësojmë. Nuk i japim asgjë për të pirë ose ngrënë."],
+["Pas një aksidenti, nuk duhet:",["Të pish duhan pranë makinave","Të veshësh jelekun e verdhë","Të ndezësh dritat e rrezikut"],"Mos pini duhan: mund të ketë benzinë në tokë."],
+["Aksident i vogël pa të plagosur me një makinë tjetër. Plotësojmë:",["Proces-verbalin miqësor (constat amiable)","Asgjë"],"Constat amiable shërben për sigurimet. Çdo shofer mban një kopje."],
+["Aksident i vogël pa të plagosur. Makinat bllokojnë qarkullimin. Ne:",["I lëmë në mes të rrugës","Bëjmë foto, pastaj i zhvendosim anash"],"Pa të plagosur, rruga lirohet që të mos ndodhë aksident tjetër."]],
+w:[["Zonë e banuar (qytet)","Një qytet ose fshat. Fillon te tabela me emrin e qytetit."],
+["Pjesa e rrugës për makinat","Pjesa e rrugës ku ecin makinat (jo trotuari)."],
+["Buzë e rrugës","Ana e rrugës, pranë pjesës ku ecin makinat (bar, dhe)."],
+["Korsi","Një « rresht » i rrugës. Autostrada ka shpesh 2 ose 3 korsi."],
+["Kryqëzim","Vendi ku kryqëzohen dy rrugë."],
+["Jap përparësi","I lë të tjerët të kalojnë para meje."],
+["Kam përparësi","Kam të drejtë të kaloj i pari."],
+["Parakaloj","Kaloj përpara një automjeti më të ngadaltë."],
+["Kthehem në të djathtë","Kthehem në korsinë e djathtë pas parakalimit."],
+["Takoj përballë","Kaloj pranë një automjeti që vjen përballë."],
+["Futem në qarkullim","Hyj në një rresht makinash (p.sh. në autostradë)."],
+["Kënd i vdekur","Zona që nuk shihet në pasqyra. Duhet të ktheni kokën."],
+["Pasqyrë","Pasqyra e vogël për të parë pas."],
+["Sinjal (shigjetë)","Drita portokalli për të treguar që do të ktheheni."],
+["Dritat e rrezikut (emergjencës)","Të gjithë sinjalet ndezur njëkohësisht. Për të thënë « rrezik »."],
+["Dritat e shkurtra","Fenerët normalë për natën."],
+["Dritat e gjata","Fenerët shumë të fortë për të parë larg, jashtë qytetit."],
+["Verboj","Dritë shumë e fortë që lëndon sytë."],
+["Parkoj","Lë makinën të parkuar dhe largohem."],
+["Ndaloj (për pak kohë)","Ndaloj makinën për pak kohë, duke qëndruar pranë."],
+["Ndaloj plotësisht","Rrotat nuk lëvizin më."],
+["Ngadalësoj","Ec më ngadalë."],
+["Frenoj","Shtyp pedalin e frenave për të ngadalësuar ose ndaluar."],
+["Kapja e gomave","Sa mirë « mbahen » gomat në rrugë."],
+["Rrugë e rrëshqitshme","Rrugë ku gomat rrëshqasin (shi, akull)."],
+["Akull i hollë (ngricë)","Akull shumë i hollë në rrugë. Nuk shihet mirë."],
+["Akuaplanim","Gomat rrëshqasin mbi ujë dhe nuk e prekin më rrugën."],
+["Përdorues i rrugës","Çdo person në rrugë: këmbësor, çiklist, shofer."],
+["I brishtë","Që mund të plagoset lehtë."],
+["Skuter i vogël (50 cm³)","Skuter i vogël ose motorr 50 cm³."],
+["Kamion i rëndë","Kamion mbi 3,5 ton."],
+["Përmasa","Madhësia e një automjeti."],
+["Ndarëse në mes","Ndarja në mes të rrugës (beton, bar)."],
+["Korsi emergjence","Korsia në të djathtë të autostradës, vetëm për emergjenca."],
+["Patentë provuese","3 vitet e para të patentës (2 me ngarje të shoqëruar). Në fillim ke 6 pikë."],
+["Shkelje","Një gabim kundër kodit rrugor."],
+["Vepër penale","Gabim i rëndë, gjykohet në gjykatë."],
+["Gjobë","Paratë që paguan kur bën shkelje."],
+["Tejkalim shpejtësie","Ec më shpejt se kufiri."],
+["Niveli i alkoolit në gjak","Sasia e alkoolit në gjak."],
+["Përgjumje","Dëshirë për të fjetur."],
+["Dritë rrotulluese (fener alarmi)","Drita që rrotullohet mbi policinë, zjarrfikësit, ambulancën."],
+["Proces-verbal miqësor","Letra që plotësohet pas një aksidenti të vogël, me shoferin tjetër."],
+["Sigurim","Kontratë e detyrueshme për makinën. Paguan në rast aksidenti."],
+["Leja e qarkullimit","Dokumenti zyrtar i makinës."]]
+};
+</script>
+<script>
+{
+/* ---------- couleurs & outils de dessin ---------- */
+const R='#d1121f',B='#1258a8',K='#161616',W='#ffffff',Y='#ffc800',G='#8d939c';
+const svg=(inner,vb='0 0 100 100')=>`<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+const g=(t,inner)=>`<g transform="${t}">${inner}</g>`;
+const ah=(x,y,dx,dy,s,c)=>{const l=Math.hypot(dx,dy);dx/=l;dy/=l;const bx=x-dx*s,by=y-dy*s,px=-dy*s*.62,py=dx*s*.62;return `<path d="M${x} ${y}L${bx+px} ${by+py}L${bx-px} ${by-py}Z" fill="${c}"/>`};
+const line=(d,c,w=8,cap='butt')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="${cap}" stroke-linejoin="round"/>`;
+const arrow=(x1,y1,x2,y2,c,w=8,h=15)=>{const l=Math.hypot(x2-x1,y2-y1),dx=(x2-x1)/l,dy=(y2-y1)/l;return line(`M${x1} ${y1}L${x2-dx*h*.8} ${y2-dy*h*.8}`,c,w)+ah(x2,y2,dx,dy,h,c)};
+const txt=(t,x,y,s,c,w=800)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Archivo,Arial,sans-serif" font-weight="${w}" font-size="${s}" fill="${c}">${t}</text>`;
+
+/* pictos (dessinés dans une boîte 100x100, centrés vers 50,50) */
+const carS=(x,y,s,c,bg=W)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M1 11Q1 7 5 6.5L11 6 16.5 1H28L34 6 38 6.8Q40 7.5 40 11V13H1Z" fill="${c}"/><path d="M18 2.6H22V5.6H14.6ZM23.6 2.6H27.4L31 5.6H23.6Z" fill="${bg}"/><circle cx="10" cy="13" r="3.8" fill="${c}" stroke="${bg}" stroke-width="1.2"/><circle cx="31" cy="13" r="3.8" fill="${c}" stroke="${bg}" stroke-width="1.2"/>`);
+const carB=(x,y,s,c,bg=W)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M2 9L5.5 1.5H18.5L22 9H24V18H0V9Z" fill="${c}"/><rect x="7" y="3.6" width="10" height="4.6" fill="${bg}"/><rect x="1" y="17" width="5" height="5" fill="${c}"/><rect x="18" y="17" width="5" height="5" fill="${c}"/><rect x="2.5" y="11" width="4" height="2.4" fill="${bg}"/><rect x="17.5" y="11" width="4" height="2.4" fill="${bg}"/>`);
+const truckS=(x,y,s,c,bg=W)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="0" y="0" width="29" height="15" fill="${c}"/><path d="M30.5 4H38L43 9.5V15H30.5Z" fill="${c}"/><path d="M33 6H37.4L40.5 9.6H33Z" fill="${bg}"/><circle cx="7" cy="16" r="3.6" fill="${c}" stroke="${bg}" stroke-width="1.2"/><circle cx="22" cy="16" r="3.6" fill="${c}" stroke="${bg}" stroke-width="1.2"/><circle cx="37" cy="16" r="3.6" fill="${c}" stroke="${bg}" stroke-width="1.2"/>`);
+const truckB=(x,y,s,c,bg=W)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="0" y="0" width="26" height="24" rx="1.5" fill="${c}"/><line x1="13" y1="2" x2="13" y2="22" stroke="${bg}" stroke-width="1.2"/><rect x="1" y="23" width="6" height="6" fill="${c}"/><rect x="19" y="23" width="6" height="6" fill="${c}"/>`);
+const moto=(x,y,s,c)=>g(`translate(${x} ${y}) scale(${s})`,`<circle cx="6" cy="15" r="5" fill="none" stroke="${c}" stroke-width="2.6"/><circle cx="32" cy="15" r="5" fill="none" stroke="${c}" stroke-width="2.6"/><path d="M6 15L12 8H22L25 4H28L32 15" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 8L15 4H22L21 9H12Z" fill="${c}"/><path d="M14 4L17 -4 21 -4 20 4" fill="${c}"/><circle cx="19" cy="-7" r="3" fill="${c}"/>`);
+const bike=(x,y,s,c)=>g(`translate(${x} ${y}) scale(${s})`,`<g fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="8" cy="16" r="7"/><circle cx="34" cy="16" r="7"/><path d="M8 16L18 16 14 5H29L34 16M18 16L29 5M28 1V5M25 1H31M12 4H17"/></g>`);
+const ped=(x,y,s,c)=>g(`translate(${x} ${y}) scale(${s})`,`<circle cx="12" cy="4.5" r="4.6" fill="${c}"/><g fill="none" stroke="${c}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 12L9 26"/><path d="M9 26L3 41"/><path d="M9 26L15 33 15 42"/><path d="M10.5 14L4 22"/><path d="M10.5 14L17 21"/></g>`);
+const train=(x,y,s,c,bg=W)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="0" y="8" width="26" height="12" rx="2" fill="${c}"/><rect x="25" y="2" width="15" height="18" fill="${c}"/><rect x="28.5" y="5" width="8" height="6" fill="${bg}"/><rect x="4" y="0" width="6" height="9" fill="${c}"/><circle cx="8" cy="22" r="4.2" fill="${c}" stroke="${bg}" stroke-width="1.2"/><circle cx="19" cy="22" r="4.2" fill="${c}" stroke="${bg}" stroke-width="1.2"/><circle cx="33" cy="22" r="4.2" fill="${c}" stroke="${bg}" stroke-width="1.2"/>`);
+const tram=(x,y,s,c,bg=W)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M15 7L21 0 27 7" fill="none" stroke="${c}" stroke-width="2"/><rect x="0" y="7" width="44" height="18" rx="4" fill="${c}"/><rect x="4" y="10" width="8" height="6" fill="${bg}"/><rect x="15" y="10" width="7" height="6" fill="${bg}"/><rect x="25" y="10" width="7" height="6" fill="${bg}"/><rect x="35" y="10" width="6" height="6" fill="${bg}"/><circle cx="9" cy="26" r="2.6" fill="${c}"/><circle cx="35" cy="26" r="2.6" fill="${c}"/>`);
+const cow=(x,y,s,c)=>g(`translate(${x} ${y}) scale(${s})`,`<rect x="9" y="6" width="29" height="14" rx="5" fill="${c}"/><rect x="11" y="16" width="4" height="12" fill="${c}"/><rect x="17" y="16" width="4" height="12" fill="${c}"/><rect x="29" y="16" width="4" height="12" fill="${c}"/><rect x="34" y="16" width="4" height="12" fill="${c}"/><rect x="0" y="4" width="11" height="9" rx="3" fill="${c}"/><path d="M2 5L0 0M9 5L11 0M38 8L43 17" stroke="${c}" stroke-width="2" fill="none"/>`);
+const deer=(x,y,s,c)=>g(`translate(${x} ${y}) scale(${s})`,`<g fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M14 15L2 22M14 15L6 27M31 11L42 19M31 11L39 25M32 9L37 1M37 1L35 -7M37 1L44 -4M36 -3L31 -6"/></g><ellipse cx="23" cy="12.5" rx="11.5" ry="5.2" fill="${c}" transform="rotate(-12 23 12.5)"/><circle cx="38.5" cy="1.5" r="3.4" fill="${c}"/>`);
+const plane=(x,y,s,c)=>g(`translate(${x} ${y}) scale(${s})`,`<path d="M20 0Q23 0 23 5V16L42 26V30L23 24V36L28 40V43L20 41 12 43V40L17 36V24L-2 30V26L17 16V5Q17 0 20 0Z" fill="${c}"/>`);
+const worker=c=>`<circle cx="36" cy="30" r="6" fill="${c}"/>${line('M38 38L48 54M48 54L40 74M48 54L58 72M41 42L58 50M58 50L54 40',c,6,'round')}${line('M50 34L66 66',c,3.5,'round')}<path d="M58 74Q70 52 84 74Z" fill="${c}"/>`;
+const excl=c=>`<rect x="44" y="22" width="12" height="40" rx="4" fill="${c}"/><circle cx="50" cy="75" r="7" fill="${c}"/>`;
+const light3=()=>`<rect x="38" y="14" width="24" height="72" rx="6" fill="${K}"/><circle cx="50" cy="28" r="8" fill="${R}"/><circle cx="50" cy="50" r="8" fill="#f39200"/><circle cx="50" cy="72" r="8" fill="#20a84a"/>`;
+const round3=(c,cx=50,cy=50,r=22)=>{let o='';for(let i=0;i<3;i++){const a0=(i*120-20)*Math.PI/180,a1=a0-80*Math.PI/180;const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const[s0,s1]=p(a0),[e0,e1]=p(a1);o+=line(`M${s0} ${s1}A${r} ${r} 0 0 0 ${e0} ${e1}`,c,7);const tx=Math.sin(a1),ty=-Math.cos(a1);o+=ah(e0+tx*9,e1+ty*9,tx,ty,13,c)}return o};
+const endBars=(r=44,c=K,n=[-21,-14,-7,0,7,14,21],w=2.2)=>n.map(k=>{const m=[50+k/2,50+k/2],h=Math.sqrt(r*r-k*k/2)/Math.SQRT2;return `<path d="M${m[0]-h} ${m[1]+h}L${m[0]+h} ${m[1]-h}" stroke="${c}" stroke-width="${w}"/>`}).join('');
+const humpF=c=>`<path d="M14 72H28C36 72 38 44 50 44S64 72 72 72H86V78H14Z" fill="${c}"/>`;
+
+/* cadres */
+const T=(p,bg=W)=>svg(`<path d="M50 8L94 86H6Z" fill="${bg}" stroke="${R}" stroke-width="9" stroke-linejoin="round"/>`+g('translate(50 61) scale(.6) translate(-50 -50)',p));
+const INV=()=>svg(`<path d="M6 13H94L50 91Z" fill="${W}" stroke="${R}" stroke-width="9" stroke-linejoin="round"/>`);
+const BAN=(p,bar=0,bg=W)=>svg(`<circle cx="50" cy="50" r="42" fill="${bg}" stroke="${R}" stroke-width="9"/>`+g('translate(50 50) scale(.8) translate(-50 -50)',p)+(bar?`<path d="M21 21L79 79" stroke="${R}" stroke-width="9"/>`:''));
+const OBL=(p,bar=0)=>svg(`<circle cx="50" cy="50" r="46" fill="${B}" stroke="${W}" stroke-width="2"/>`+g('translate(50 50) scale(.8) translate(-50 -50)',p)+(bar?`<path d="M20 20L80 80" stroke="${R}" stroke-width="9"/>`:''));
+const END=p=>svg(`<circle cx="50" cy="50" r="46" fill="${W}" stroke="#9aa0a8" stroke-width="2"/>`+g('translate(50 50) scale(.8) translate(-50 -50)',p)+endBars());
+const SQ=(p,bar=0,bg=B)=>svg(`<rect x="5" y="5" width="90" height="90" rx="9" fill="${bg}" stroke="${W}" stroke-width="2.5"/>`+p+(bar?`<path d="M16 84L84 16" stroke="${R}" stroke-width="9"/>`:''));
+const DIA=(bar=0)=>svg(`<path d="M50 3L97 50 50 97 3 50Z" fill="${W}" stroke="#555" stroke-width="1.5"/><path d="M50 15L85 50 50 85 15 50Z" fill="${Y}"/>`+(bar?`<path d="M30 70L70 30" stroke="${K}" stroke-width="11"/>`:''));
+const STOP=()=>svg(`<path d="M31 4H69L96 31V69L69 96H31L4 69V31Z" fill="${R}" stroke="${W}" stroke-width="3"/>`+txt('STOP',50,51,27,W));
+const AGG=(name,bar)=>svg(`<rect x="3" y="12" width="114" height="46" rx="4" fill="${W}" stroke="${R}" stroke-width="5"/>`+txt(name,60,35,16,K,800)+(bar?`<path d="M8 54L112 16" stroke="${R}" stroke-width="5"/>`:''),'0 0 120 70');
+const ZONE=(end)=>svg(`<rect x="8" y="3" width="84" height="94" rx="6" fill="${W}" stroke="${end?'#9aa0a8':K}" stroke-width="2"/>`+txt('ZONE',50,20,17,end?G:K)+`<circle cx="50" cy="62" r="27" fill="${W}" stroke="${end?G:R}" stroke-width="6"/>`+txt('30',50,63,24,end?G:K)+(end?`<path d="M14 90L86 10" stroke="${K}" stroke-width="3"/><path d="M22 92L88 20" stroke="${K}" stroke-width="2"/><path d="M12 80L78 8" stroke="${K}" stroke-width="2"/>`:''));
+
+/* ---------- les panneaux ---------- */
+const CATS=[
+ {id:'danger',n:'Danger',d:'Triangle avec bord rouge. Il annonce un danger. Le danger est à environ 150 m en dehors des villes, 50 m en ville. Ralentissez.'},
+ {id:'prio',n:'Priorité',d:'Ces panneaux disent qui passe en premier aux croisements.'},
+ {id:'interdit',n:'Interdiction',d:'Rond avec bord rouge. Il dit : c\'est interdit.'},
+ {id:'fin',n:'Fin d\'interdiction',d:'Rond blanc avec des traits noirs en travers. L\'interdiction est finie.'},
+ {id:'oblig',n:'Obligation',d:'Rond bleu. Il dit : vous devez faire cela.'},
+ {id:'indic',n:'Indication',d:'Carré ou rectangle (souvent bleu). Il donne une information.'},
+ {id:'travaux',n:'Travaux (jaune)',d:'Fond jaune : panneau temporaire. Il est plus important que les panneaux habituels.'}
+];
+const SIGNS=[
+ // danger
+ ['virD','danger',T(line('M42 86V58Q42 32 68 24',K,10)),'Virage à droite','La route tourne à droite.','Ralentissez avant le virage. Restez bien à droite.','virage tourner'],
+ ['virG','danger',T(line('M58 86V58Q58 32 32 24',K,10)),'Virage à gauche','La route tourne à gauche.','Ralentissez avant le virage. Restez bien à droite, ne coupez pas le virage.','virage'],
+ ['virDD','danger',T(line('M40 88C40 66 64 66 62 46C60 30 42 32 42 12',K,10)),'Succession de virages','Plusieurs virages arrivent. Le premier est à droite.','Ralentissez. Ne dépassez pas : on ne voit pas loin.','virages double'],
+ ['cassis','danger',T(`<path d="M10 74H20C28 74 28 46 37 46S46 74 50 74 54 46 63 46 72 74 80 74H90V80H10Z" fill="${K}"/>`),'Cassis ou dos-d\'âne','La route n\'est pas plate : il y a un creux ou une bosse.','Ralentissez pour ne pas sauter et perdre le contrôle.','bosse creux'],
+ ['ralent','danger',T(humpF(K)),'Ralentisseur (dos-d\'âne)','Une bosse est construite sur la route pour faire ralentir. Souvent en ville, près des écoles.','Roulez doucement, environ 30 km/h.','bosse ralentisseur'],
+ ['retr','danger',T(line('M34 88V68C34 56 44 52 44 42V12',K,8)+line('M66 88V68C66 56 56 52 56 42V12',K,8)),'Chaussée rétrécie','La route devient plus étroite des deux côtés.','Ralentissez. Si un véhicule arrive en face, laissez-le passer si besoin.','etroite'],
+ ['retrD','danger',T(line('M36 88V12',K,8)+line('M66 88V68C66 56 54 52 54 42V12',K,8)),'Chaussée rétrécie par la droite','La route devient plus étroite du côté droit.','Ralentissez et serrez un peu vers la gauche avec prudence.','etroite'],
+ ['glis','danger',T(carS(28,14,1.1,K)+line('M40 46C32 56 48 62 40 72S44 86 40 90',K,4)+line('M62 46C54 56 70 62 62 72S66 86 62 90',K,4)),'Chaussée glissante','La route peut glisser : pluie, boue, huile, feuilles, verglas.','Ralentissez. Freinez doucement. Pas de gestes brusques.','glisser verglas pluie'],
+ ['pont','danger',T(line('M10 66H34L46 40',K,7)+line('M90 66H66L54 40',K,7)+line('M14 80Q22 74 30 80T46 80T62 80T78 80T94 80',K,4)),'Pont mobile','Un pont peut se lever pour laisser passer un bateau.','Ralentissez. Arrêtez-vous si le pont se lève (feux, barrières).','bateau'],
+ ['pnB','danger',T(`<rect x="14" y="38" width="72" height="8" fill="${K}"/><rect x="14" y="58" width="72" height="8" fill="${K}"/><rect x="20" y="28" width="8" height="54" fill="${K}"/><rect x="46" y="28" width="8" height="54" fill="${K}"/><rect x="72" y="28" width="8" height="54" fill="${K}"/>`),'Passage à niveau avec barrières','Un train peut passer. Il y a des barrières qui se ferment.','Ralentissez. Ne vous arrêtez jamais sur les rails. Si les feux clignotent rouge ou si les barrières bougent : stop.','train rail barriere'],
+ ['pnSB','danger',T(train(10,30,1.85,K)),'Passage à niveau sans barrière','Un train peut passer. Il n\'y a PAS de barrière.','Ralentissez beaucoup, regardez à gauche et à droite. Le train est toujours prioritaire.','train rail locomotive'],
+ ['tram','danger',T(tram(6,30,2,K)),'Traversée de tramway','Des rails de tramway traversent la route.','Le tramway est presque toujours prioritaire. Regardez bien.','tramway rails'],
+ ['enfants','danger',T(ped(22,26,1.15,K)+ped(52,36,.9,K)),'Attention enfants','Endroit avec beaucoup d\'enfants : école, aire de jeux.','Ralentissez. Un enfant peut traverser sans regarder.','ecole enfant'],
+ ['pietonsD','danger',T(ped(36,14,1.35,K)+[18,34,50,66,82].map(x=>`<rect x="${x-5}" y="78" width="9" height="12" fill="${K}"/>`).join('')),'Passage pour piétons (annonce)','Il y a un passage pour piétons plus loin.','Ralentissez. Si un piéton veut traverser, arrêtez-vous.','pieton passage traverser'],
+ ['autres','danger',T(excl(K)),'Autres dangers','Un danger qui n\'a pas de dessin spécial. Souvent un petit panneau dessous explique (exemple : « accident »).','Ralentissez et regardez bien.','danger exclamation'],
+ ['animD','danger',T(cow(12,32,1.75,K)),'Animaux domestiques','Des vaches, des moutons peuvent traverser.','Ralentissez. Ne klaxonnez pas près des animaux.','vache animaux ferme'],
+ ['animS','danger',T(deer(12,40,1.7,K)),'Animaux sauvages','Des cerfs, des sangliers peuvent traverser (surtout le soir et la nuit).','Ralentissez. Si un animal traverse, freinez fort en restant droit. Ne tournez pas brusquement le volant.','cerf biche sanglier'],
+ ['descente','danger',T(`<path d="M14 40L14 84H86Z" fill="${K}"/>`+txt('10%',66,44,24,K)),'Descente dangereuse','La route descend beaucoup (ici 10 %).','Utilisez une petite vitesse (3e ou 2e) pour freiner avec le moteur. Ne freinez pas tout le temps.','pente descente'],
+ ['feuxD','danger',T(light3()),'Feux tricolores','Il y a des feux (rouge, orange, vert) plus loin.','Préparez-vous à vous arrêter.','feu rouge'],
+ ['2sens','danger',T(arrow(38,84,38,16,K,8,18)+arrow(62,16,62,84,K,8,18)),'Circulation dans les deux sens','Après une route à sens unique, les voitures arrivent maintenant aussi en face.','Restez bien à droite.','deux sens double'],
+ ['pierres','danger',T(`<path d="M60 10L90 10 90 90 72 90 66 64 70 40Z" fill="${K}"/><path d="M36 32l8 -3 4 6 -5 6 -8 -2z M26 54l7 -2 3 6 -6 4 -5 -4z M42 70l8 -1 2 7 -7 3 -5 -4z" fill="${K}"/>`),'Chute de pierres','Des pierres peuvent tomber de la montagne sur la route.','Ralentissez et regardez la route devant vous.','pierre montagne'],
+ ['quai','danger',T(g('rotate(28 50 50)',carS(28,24,1.1,K))+line('M8 80Q16 72 24 80T40 80T56 80T72 80T88 80',K,5)),'Quai ou berge','La route arrive au bord de l\'eau (rivière, port).','Ralentissez. Attention à ne pas tomber dans l\'eau.','eau riviere port'],
+ ['cycl','danger',T(bike(8,36,2,K)),'Débouché de cyclistes','Des vélos peuvent arriver de la droite ou de la gauche.','Ralentissez et regardez les vélos.','velo cycliste'],
+ ['vent','danger',T(line('M22 14V92',K,5)+`<path d="M24 22L84 32V44L24 54Z" fill="${W}" stroke="${K}" stroke-width="2.5"/><path d="M24 22L40 25V51L24 54Z M54 27.4L68 29.7V46.3L54 48.6Z" fill="${R}"/>`),'Vent latéral','Le vent peut souffler fort sur le côté (pont, vallée).','Tenez bien le volant. Ralentissez. Attention en dépassant un camion.','vent'],
+ ['avion','danger',T(plane(30,18,1.45,K)),'Avions à basse altitude','Des avions passent très bas (près d\'un aéroport). Le bruit peut surprendre.','Restez calme et concentré.','avion aeroport'],
+ // priorité
+ ['prioD','prio',T(line('M30 30L70 78M70 30L30 78',K,10)),'Priorité à droite','Au prochain croisement, les voitures qui viennent de votre DROITE passent avant vous.','Ralentissez, regardez à droite et laissez passer.','croix croisement droite'],
+ ['prioP','prio',T(line('M50 12V92',K,13)+line('M22 54H78',K,7)),'Vous êtes prioritaire (au prochain croisement)','Au prochain croisement seulement, vous passez en premier.','Gardez une vitesse prudente : un autre conducteur peut faire une erreur.','prioritaire croisement'],
+ ['cedez','prio',INV(),'Cédez le passage','Triangle à l\'envers. Vous devez laisser passer les autres au croisement.','Ralentissez. Arrêtez-vous seulement si quelqu\'un arrive. Si la route est libre, vous pouvez passer sans arrêt.','ceder laisser passer'],
+ ['stop','prio',STOP(),'Stop','Arrêt obligatoire à la ligne blanche, puis vous laissez passer tout le monde.','Arrêtez-vous COMPLÈTEMENT (roues immobiles), même si personne ne vient. Regardez, puis repartez.','stop arret'],
+ ['rp','prio',DIA(),'Route prioritaire','Vous êtes sur une route prioritaire : aux croisements, vous passez avant les autres.','Restez prudent quand même.','losange jaune'],
+ ['rpFin','prio',DIA(1),'Fin de route prioritaire','Vous n\'êtes plus prioritaire.','Au prochain croisement, attention : souvent priorité à droite, ou un autre panneau.','losange fin'],
+ ['giratoire','prio',T(round3(K)),'Carrefour giratoire (rond-point)','Un rond-point arrive.','En général, vous cédez le passage aux voitures déjà dans le rond-point (à votre gauche). Mettez le clignotant à droite pour sortir.','rond point'],
+ ['sensInvC','prio',BAN(arrow(62,86,62,14,R,9,18)+arrow(38,14,38,86,K,9,18)),'Cédez le passage à la circulation en face','Passage étroit. Les voitures qui viennent EN FACE passent en premier.','Attendez que le passage soit libre.','etroit face'],
+ ['sensInvP','prio',SQ(arrow(62,84,62,16,W,10,20)+arrow(38,30,38,72,R,6,14)),'Vous êtes prioritaire sur la circulation en face','Passage étroit. C\'est VOUS qui passez en premier.','Passez avec prudence.','etroit prioritaire'],
+ // interdiction
+ ['sensInt','interdit',svg(`<circle cx="50" cy="50" r="46" fill="${R}" stroke="${W}" stroke-width="2"/><rect x="16" y="41" width="68" height="18" fill="${W}"/>`),'Sens interdit','Interdit d\'entrer dans cette rue de ce côté.','Ne rentrez pas. Prenez une autre route.','sens interdit'],
+ ['circInt','interdit',BAN(''),'Circulation interdite','Interdit à tous les véhicules, dans les deux sens.','N\'entrez pas avec un véhicule.','interdit tous'],
+ ['tgInt','interdit',BAN(line('M58 86V54Q58 40 44 40H32',K,9)+ah(16,40,-1,0,18,K),1),'Interdit de tourner à gauche','À la prochaine intersection, vous ne pouvez pas tourner à gauche.','Allez tout droit ou à droite.','gauche tourner'],
+ ['tdInt','interdit',BAN(line('M42 86V54Q42 40 56 40H68',K,9)+ah(84,40,1,0,18,K),1),'Interdit de tourner à droite','À la prochaine intersection, vous ne pouvez pas tourner à droite.','Allez tout droit ou à gauche.','droite tourner'],
+ ['demiTour','interdit',BAN(line('M62 86V42Q62 22 47 22Q32 22 32 42V56',K,9)+ah(32,76,0,1,18,K),1),'Demi-tour interdit','Interdit de faire demi-tour (retourner en arrière).','Continuez et trouvez un autre endroit pour tourner.','demi tour'],
+ ['depInt','interdit',BAN(carB(20,34,1.15,R)+carB(53,34,1.15,K)),'Interdiction de dépasser','Interdit de dépasser les véhicules à moteur (sauf les deux-roues).','Restez derrière la voiture devant vous.','depasser doubler'],
+ ['depIntPL','interdit',BAN(truckB(18,26,1.15,R)+carB(53,36,1.15,K)),'Interdit aux camions de dépasser','Les camions (plus de 3,5 tonnes) n\'ont pas le droit de dépasser. Les voitures, oui.','Si vous êtes en voiture, ce panneau n\'est pas pour vous.','camion poids lourd'],
+ ['statInt','interdit',svg(`<circle cx="50" cy="50" r="42" fill="${B}" stroke="${R}" stroke-width="9"/><path d="M21 21L79 79" stroke="${R}" stroke-width="9"/>`),'Stationnement interdit','Interdit de garer la voiture ici. L\'arrêt rapide (déposer quelqu\'un) est autorisé.','Vous pouvez vous arrêter un moment en restant près du véhicule. Ne le laissez pas garé.','garer parking'],
+ ['arretInt','interdit',svg(`<circle cx="50" cy="50" r="42" fill="${B}" stroke="${R}" stroke-width="9"/><path d="M21 21L79 79M79 21L21 79" stroke="${R}" stroke-width="9"/>`),'Arrêt et stationnement interdits','Interdit de garer ET interdit de s\'arrêter, même une seconde.','Ne vous arrêtez pas du tout ici.','arret garer'],
+ ['v50','interdit',BAN(txt('50',50,52,46,K)),'Limitation de vitesse (50)','Interdit de rouler à plus de 50 km/h.','Regardez votre compteur. Ne dépassez pas 50.','vitesse limite 50'],
+ ['v30','interdit',BAN(txt('30',50,52,46,K)),'Limitation de vitesse (30)','Interdit de rouler à plus de 30 km/h.','Roulez doucement.','vitesse 30'],
+ ['v90','interdit',BAN(txt('90',50,52,46,K)),'Limitation de vitesse (90)','Interdit de rouler à plus de 90 km/h sur cette route. Sans ce panneau, la limite hors ville est 80 km/h.','Ne dépassez pas 90 km/h. Jeune conducteur : 80 km/h maximum.','vitesse 90'],
+ ['moteurInt','interdit',BAN(carS(14,30,1.1,K)+moto(54,58,.95,K)),'Interdit aux véhicules à moteur','Voitures, motos et scooters interdits.','N\'entrez pas avec un véhicule à moteur.','voiture moto'],
+ ['plInt','interdit',BAN(truckS(14,38,1.6,K)),'Interdit aux camions de marchandises','Les véhicules qui transportent des marchandises sont interdits (souvent avec un poids indiqué dessous).','Pour une voiture normale : vous pouvez passer.','camion'],
+ ['pietInt','interdit',BAN(ped(36,22,1.3,K)),'Interdit aux piétons','Les personnes à pied ne peuvent pas passer ici.','—','pieton'],
+ ['cycInt','interdit',BAN(bike(12,36,1.8,K)),'Interdit aux vélos','Les vélos ne peuvent pas passer ici.','—','velo'],
+ ['haut','interdit',BAN(txt('3,5 m',50,50,24,K)+`<path d="M40 18H60L50 28Z M40 82H60L50 72Z" fill="${K}"/>`),'Hauteur limitée','Interdit aux véhicules plus hauts que 3,5 m (pont, tunnel).','Pour une voiture normale : pas de problème. Attention avec un camping-car ou une remorque haute.','hauteur pont tunnel'],
+ ['poids','interdit',BAN(txt('5,5 t',50,52,28,K)),'Poids limité','Interdit aux véhicules qui pèsent plus de 5,5 tonnes.','Une voiture pèse environ 1,5 tonne : vous pouvez passer.','poids tonnes'],
+ ['klaxon','interdit',BAN(`<path d="M22 42H36L66 24V76L36 58H22Z" fill="${K}"/>`,1),'Klaxon interdit','Interdit d\'utiliser le klaxon (signal sonore).','Klaxonnez seulement en cas de danger immédiat.','klaxon bruit'],
+ ['dist70','interdit',BAN(carS(8,30,.8,K)+carS(60,30,.8,K)+arrow(30,64,10,64,K,3,8)+arrow(38,64,90,64,K,3,8)+txt('70 m',50,78,18,K)),'Distance minimum','Gardez au moins 70 m entre vous et le véhicule devant (souvent dans les tunnels).','Ne vous approchez pas trop.','distance tunnel'],
+ // fin
+ ['finTout','fin',END(''),'Fin de toutes les interdictions','Les interdictions signalées avant sont finies.','La limite de vitesse redevient la limite normale de la route.','fin'],
+ ['fin50','fin',END(txt('50',50,52,46,G)),'Fin de limitation à 50','La limite de 50 km/h est finie.','Vous revenez à la vitesse normale de la route (exemple : 80 km/h).','fin vitesse'],
+ ['finDep','fin',END(carB(20,34,1.15,G)+carB(53,34,1.15,G)),'Fin d\'interdiction de dépasser','Vous pouvez de nouveau dépasser (si les lignes au sol le permettent).','Dépassez seulement si c\'est sans danger.','fin depasser'],
+ // obligation
+ ['oD','oblig',OBL(line('M42 86V56Q42 40 58 40H64',W,10)+ah(84,40,1,0,20,W)),'Obligation de tourner à droite','Vous devez tourner à droite.','Mettez le clignotant droit et tournez.','droite'],
+ ['oG','oblig',OBL(line('M58 86V56Q58 40 42 40H36',W,10)+ah(16,40,-1,0,20,W)),'Obligation de tourner à gauche','Vous devez tourner à gauche.','Mettez le clignotant gauche et tournez.','gauche'],
+ ['oTD','oblig',OBL(arrow(50,88,50,12,W,10,22)),'Obligation d\'aller tout droit','Vous devez continuer tout droit.','Ne tournez pas.','tout droit'],
+ ['oTDD','oblig',OBL(arrow(42,88,42,12,W,9,20)+line('M42 64Q42 46 60 46H64',W,9)+ah(84,46,1,0,20,W)),'Tout droit ou à droite','Vous pouvez aller tout droit ou tourner à droite. Pas à gauche.','—','droite tout droit'],
+ ['contD','oblig',OBL(arrow(26,26,74,74,W,10,22)),'Contournement par la droite','Passez à droite de l\'obstacle (souvent un terre-plein).','Passez du côté de la flèche.','contourner obstacle'],
+ ['contG','oblig',OBL(arrow(74,26,26,74,W,10,22)),'Contournement par la gauche','Passez à gauche de l\'obstacle.','Passez du côté de la flèche.','contourner'],
+ ['oCyc','oblig',OBL(bike(12,36,1.8,W)),'Piste ou bande cyclable obligatoire','Chemin réservé aux vélos. Les vélos doivent l\'utiliser.','En voiture : interdit d\'y rouler ou de s\'y garer.','velo piste cyclable'],
+ ['oPiet','oblig',OBL(ped(36,22,1.3,W)),'Chemin obligatoire pour piétons','Chemin réservé aux personnes à pied.','En voiture : interdit.','pieton chemin'],
+ ['vmin','oblig',OBL(txt('30',50,52,46,W)),'Vitesse minimum','Vous devez rouler à AU MOINS 30 km/h (sauf bouchon ou danger).','Ne roulez pas plus lentement que le chiffre.','vitesse minimum'],
+ ['chaines','oblig',OBL(`<circle cx="50" cy="50" r="25" fill="none" stroke="${W}" stroke-width="10"/>`+line('M50 20V80M20 50H80M29 29L71 71M71 29L29 71',W,3)),'Chaînes à neige obligatoires','Neige : les chaînes sur les roues sont obligatoires.','Mettez les chaînes avant de continuer (sauf pneus neige autorisés).','neige chaines hiver'],
+ ['oCycFin','oblig',OBL(bike(12,36,1.8,W),1),'Fin de piste cyclable obligatoire','La piste obligatoire pour vélos est finie.','Les vélos reviennent sur la route : faites attention.','fin velo'],
+ // indication
+ ['parking','indic',SQ(txt('P',50,52,64,W)),'Parking','Endroit où on peut se garer.','Garez-vous dans les places.','parking garer stationnement'],
+ ['sensU','indic',SQ(arrow(50,86,50,14,W,14,28)),'Sens unique','Les voitures roulent dans un seul sens, celui de la flèche.','Personne ne vient en face. Vous pouvez vous garer à gauche si c\'est permis.','sens unique'],
+ ['impasse','indic',SQ(`<rect x="41" y="34" width="18" height="54" fill="${W}"/><rect x="24" y="16" width="52" height="18" fill="${R}"/>`),'Impasse','Rue sans sortie. Elle est fermée au bout.','Ne rentrez que si vous allez dans cette rue.','sans issue'],
+ ['pietonsI','indic',SQ(`<path d="M50 13L88 84H12Z" fill="${W}"/>`+ped(38,30,.9,K)+[30,42,54,66].map(x=>`<rect x="${x}" y="74" width="7" height="7" fill="${K}"/>`).join('')),'Passage pour piétons','Ici, il y a un passage piéton (les bandes blanches).','Le piéton qui traverse ou qui veut traverser est prioritaire. Arrêtez-vous.','pieton passage'],
+ ['vcons','indic',SQ(txt('70',50,52,46,W)),'Vitesse conseillée','On vous conseille de rouler à 70 km/h. Ce n\'est pas obligatoire.','Suivez le conseil : il est donné pour votre sécurité.','vitesse conseil'],
+ ['surel','indic',SQ(`<path d="M50 13L88 84H12Z" fill="${W}"/>`+g('translate(50 60) scale(.55) translate(-50 -50)',humpF(K))),'Ralentisseur (ici)','Le ralentisseur ou le plateau est ici.','Roulez doucement.','bosse plateau'],
+ ['auto','indic',SQ(line('M22 90L42 44M78 90L58 44',W,8)+`<rect x="12" y="34" width="76" height="10" fill="${W}"/><rect x="18" y="44" width="7" height="12" fill="${W}"/><rect x="75" y="44" width="7" height="12" fill="${W}"/>`+line('M50 88V80M50 70V62',W,4)),'Autoroute','Début de l\'autoroute.','Vitesse maximum 130 km/h (110 quand il pleut, 110 pour les jeunes conducteurs). Piétons, vélos, scooters 50 cm³ et tracteurs interdits.','autoroute'],
+ ['autoFin','indic',SQ(line('M22 90L42 44M78 90L58 44',W,8)+`<rect x="12" y="34" width="76" height="10" fill="${W}"/><rect x="18" y="44" width="7" height="12" fill="${W}"/><rect x="75" y="44" width="7" height="12" fill="${W}"/>`,1),'Fin d\'autoroute','L\'autoroute est finie.','Ralentissez : la vitesse baisse (souvent 110 ou 80 km/h).','fin autoroute'],
+ ['express','indic',SQ(carS(10,30,2,W,B)),'Route à accès réglementé (voie express)','Route rapide réservée aux véhicules à moteur, comme une petite autoroute.','Piétons et vélos interdits. Si les voies sont séparées : 110 km/h (100 sous la pluie et pour les jeunes conducteurs).','voie express'],
+ ['expressFin','indic',SQ(carS(10,30,2,W,B),1),'Fin de route à accès réglementé','La voie express est finie.','Adaptez votre vitesse à la nouvelle route.','fin express'],
+ ['agglo','indic',AGG('BEAUVILLE'),'Entrée de ville (agglomération)','Vous entrez dans une ville ou un village. (Ici le nom est un exemple.)','Vitesse maximum 50 km/h, même si vous ne voyez pas d\'autre panneau.','ville agglomeration 50'],
+ ['aggloFin','indic',AGG('BEAUVILLE',1),'Sortie de ville','Vous sortez de la ville.','La limite de 50 km/h est finie. Hors ville : 80 km/h en général.','sortie ville'],
+ ['zone30','indic',ZONE(0),'Zone 30','Toutes les rues de cette zone sont limitées à 30 km/h.','Roulez à 30 km/h maximum. Les vélos peuvent rouler dans les deux sens.','zone 30'],
+ ['zone30Fin','indic',ZONE(1),'Fin de zone 30','La zone 30 est finie.','En ville, la limite redevient 50 km/h (sauf autre panneau).','fin zone'],
+ // travaux
+ ['trav','travaux',T(worker(K),Y),'Travaux','Des ouvriers travaillent sur la route.','Ralentissez. Respectez les panneaux jaunes et les personnes qui font des signes.','travaux chantier'],
+ ['travRetr','travaux',T(line('M34 88V68C34 56 44 52 44 42V12',K,8)+line('M66 88V68C66 56 56 52 56 42V12',K,8),Y),'Chaussée rétrécie (travaux)','À cause de travaux, la route est plus étroite.','Ralentissez.','travaux etroite'],
+ ['travAutres','travaux',T(excl(K),Y),'Autres dangers (temporaire)','Un danger temporaire (accident, bouchon…).','Ralentissez et soyez prêt à vous arrêter.','temporaire accident']
+].map(([id,cat,s,n,d,a,k])=>({id,cat,s,n,d,a,k}));
+const SG=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
+
+/* ---------- état ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('cdr_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cdr_'+k,JSON.stringify(v))}catch(e){}}};
+let known=new Set(store.get('known',[]));
+let slow=store.get('slow',false);
+let lang=store.get('lang','sq');
+let alb=store.get('alb',true);
+const A=(t,c='')=>alb&&t?`<span class="al ${c}" lang="sq">${t}</span>`:'';
+const AS=id=>ALB.s[id]||['','',''];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>s.replace(/<[^>]+>/g,'');
+
+/* ---------- voix ---------- */
+const canSpeak='speechSynthesis' in window;
+let frVoice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();frVoice=v.find(x=>/^fr(-|_)FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}};
+if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+const say=t=>{if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(strip(t));u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=slow?.7:.95;speechSynthesis.speak(u)}catch(e){}};
+const SPK='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const spkBtn=(t,label='Écouter')=>canSpeak?`<button class="spk" type="button" data-say="${esc(strip(t))}">${SPK}${label}</button>`:'';
+const LANGS=[['sq','Shqip (albanais)'],['en','English'],['ar','العربية (arabe)'],['es','Español'],['pt','Português'],['it','Italiano'],['de','Deutsch'],['ro','Română'],['tr','Türkçe'],['ru','Русский'],['uk','Українська'],['wo','Wolof'],['bm','Bambara'],['ff','Peul (Pulaar)'],['ln','Lingala'],['ber','Tamazight'],['fa','فارسی'],['ps','پښتو'],['ta','தமிழ்'],['bn','বাংলা'],['zh-CN','中文'],['vi','Tiếng Việt']];
+const trLink=t=>`<a class="tr" target="_blank" rel="noopener" href="https://translate.google.com/?sl=fr&tl=${encodeURIComponent(lang)}&text=${encodeURIComponent(strip(t))}&op=translate">Traduire ↗</a>`;
+const setSpeed=()=>{$('#speedBtn').innerHTML=SPK+(slow?'Voix : lente':'Voix : normale');if(!canSpeak)$('#speedBtn').hidden=true};
+$('#speedBtn').onclick=()=>{slow=!slow;store.set('slow',slow);setSpeed();say(slow?'La voix parle lentement.':'La voix parle normalement.')};
+setSpeed();
+const setAlb=()=>{const b=$('#albBtn');b.textContent=alb?'Shqip : po':'Shqip : jo';b.setAttribute('aria-pressed',alb);$('#heroAl').hidden=!alb};
+$('#albBtn').onclick=()=>{alb=!alb;store.set('alb',alb);setAlb();renderSigns();renderLessons();renderWords();if(Q&&!Q.done&&Q.i<Q.list.length)drawQ();else if(!Q)quizHome();if(curSign)openSign(curSign)};
+$('#lang').innerHTML=LANGS.map(([c,n])=>`<option value="${c}"${c===lang?' selected':''}>${n}</option>`).join('');
+$('#lang').onchange=e=>{lang=e.target.value;store.set('lang',lang)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.preventDefault();say(b.dataset.say)}const s=e.target.closest('[data-sign]');if(s){e.preventDefault();openSign(s.dataset.sign)}});
+
+/* ---------- accueil ---------- */
+$('#heroArt').innerHTML=['stop','cedez','sensInt','v50','prioD','giratoire'].map(i=>`<div>${SG[i].s}</div>`).join('');
+
+/* ---------- fiche panneau ---------- */
+const ov=$('#ovl');
+let curSign=null;
+const closeOv=()=>{ov.innerHTML='';curSign=null;try{speechSynthesis.cancel()}catch(e){}};
+ov.addEventListener('click',e=>{if(e.target.classList.contains('ov')||e.target.closest('.close'))closeOv()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.innerHTML)closeOv()});
+function openSign(id){const s=SG[id];if(!s)return;curSign=id;const cat=CATS.find(c=>c.id===s.cat);const a=AS(id),ac=ALB.c[s.cat];
+ const full=`${s.n}. ${s.d} ${s.a!=='—'?'Ce que je fais : '+s.a:''}`;
+ ov.innerHTML=`<div class="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+ <button class="close" type="button" aria-label="Fermer">×</button>
+ <span class="tag">${cat.n}${alb?' · '+ac[0]:''}</span>
+ <div class="big">${s.s}</div>
+ <h2 id="shT">${s.n}</h2>${A(a[0])}
+ <p style="font-size:19px;margin-top:10px">${s.d}${A(a[1])}</p>
+ ${s.a!=='—'?`<div class="box do"><h4>Ce que je fais${alb?' · Çfarë bëj':''}</h4>${s.a}${A(a[2])}</div>`:''}
+ <div class="box small"><b>Forme et couleur${alb?' · Forma dhe ngjyra':''} :</b> ${cat.d}${A(ac[1])}</div>
+ <div class="row">${spkBtn(full,'Écouter tout')}${trLink(full)}</div>
+ <div class="row"><button class="btn ${known.has(id)?'g':'b'}" type="button" id="knowBtn">${known.has(id)?'Je ne le connais plus'+(alb?' · Nuk e di më':''):'Je le connais'+(alb?' · E di':'')}</button></div>
+ </div></div>`;
+ $('#knowBtn').onclick=()=>{known.has(id)?known.delete(id):known.add(id);store.set('known',[...known]);renderSigns();openSign(id);updateProgress()};
+ $('#knowBtn').focus();
+}
+
+/* ---------- liste panneaux ---------- */
+let cat='all',guess=false,todo=false;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+$('#catChips').innerHTML=[{id:'all',n:'Tous'},...CATS].map(c=>`<button class="chip" type="button" data-cat="${c.id}" aria-pressed="${c.id==='all'}">${c.n}</button>`).join('');
+$('#catChips').onclick=e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderSigns()};
+$('#sq').oninput=renderSigns;
+$('#guessBtn').onclick=e=>{guess=!guess;e.currentTarget.setAttribute('aria-pressed',guess);renderSigns()};
+$('#todoBtn').onclick=e=>{todo=!todo;e.currentTarget.setAttribute('aria-pressed',todo);renderSigns()};
+function renderSigns(){const q=norm($('#sq').value.trim());
+ $('#signList').innerHTML=CATS.filter(c=>cat==='all'||c.id===cat).map(c=>{
+  const list=SIGNS.filter(s=>s.cat===c.id&&(!todo||!known.has(s.id))&&(!q||norm(s.n+' '+s.d+' '+s.k+' '+AS(s.id).join(' ')).includes(q)));
+  if(!list.length)return'';
+  return `<div class="catT"><h3>${c.n}${alb?' · '+ALB.c[c.id][0]:''}</h3><span>${c.d}${A(ALB.c[c.id][1])}</span></div><div class="grid">${list.map(s=>`<button class="sc${guess?' hid':''}" type="button" data-sign="${s.id}" aria-label="${guess?'Panneau caché':esc(s.n)}">${known.has(s.id)?'<span class="k"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/></svg></span>':''}<span class="sv">${s.s}</span><b>${s.n}${A(AS(s.id)[0],'i')}</b></button>`).join('')}</div>`}).join('')||'<p class="lead">Aucun panneau trouvé.</p>';
+}
+
+/* ---------- leçons ---------- */
+const L=[
+ {t:'Les vitesses maximum',s:'Combien de km/h selon la route et la météo',ic:'v50',
+  b:`<p>La vitesse maximum change selon <b>la route</b>, <b>la météo</b> et <b>votre permis</b> (jeune conducteur = permis probatoire).</p>
+  <div class="tbl"><table><tr><th>Route</th><th>Temps sec</th><th>Pluie</th><th>Jeune conducteur</th></tr>
+  <tr><td>Autoroute</td><td><b>130</b></td><td><b>110</b></td><td><b>110</b></td></tr>
+  <tr><td>Route à 2 voies séparées (voie express)</td><td><b>110</b></td><td><b>100</b></td><td><b>100</b></td></tr>
+  <tr><td>Autres routes hors ville</td><td><b>80</b></td><td><b>70</b></td><td><b>80</b></td></tr>
+  <tr><td>En ville (agglomération)</td><td><b>50</b></td><td><b>50</b></td><td><b>50</b></td></tr></table></div>
+  <ul><li>Certaines routes ont un panneau <b>90</b> : alors 90 par temps sec, 80 sous la pluie, 80 pour un jeune conducteur.</li>
+  <li><b>Brouillard</b> : si vous voyez à moins de <b>50 mètres</b>, maximum <b>50 km/h partout</b>, même sur autoroute.</li>
+  <li>Sur autoroute, sur la voie de gauche, il faut rouler à <b>80 km/h minimum</b> quand il fait beau.</li>
+  <li>La vitesse maximum n'est pas obligatoire : roulez <b>moins vite</b> si c'est dangereux (nuit, neige, beaucoup de monde).</li></ul>`,
+  sg:['v50','v90','agglo','aggloFin','auto','express','zone30','vcons']},
+ {t:'Les priorités',s:'Qui passe en premier aux croisements',ic:'prioD',
+  b:`<p>La règle de base en France : <b>la priorité à droite</b>. S'il n'y a ni panneau ni feu, la voiture qui arrive de votre <b>droite</b> passe en premier.</p>
+  <ul><li><b>Cédez le passage</b> (triangle à l'envers) : vous laissez passer. Vous vous arrêtez seulement si quelqu'un arrive.</li>
+  <li><b>Stop</b> : arrêt complet obligatoire à la ligne, toujours. Puis vous laissez passer.</li>
+  <li><b>Rond-point</b> : en général, les voitures déjà dans le rond-point passent avant vous.</li>
+  <li>Quand vous sortez d'un parking, d'un garage ou d'un chemin de terre, vous laissez passer tout le monde.</li>
+  <li><b>Police, pompiers, ambulance</b> avec gyrophare bleu et sirène : laissez-les passer (serrez à droite, arrêtez-vous si besoin).</li>
+  <li><b>Le tramway</b> est presque toujours prioritaire.</li>
+  <li>En ville, quand un <b>bus</b> met son clignotant pour quitter son arrêt, laissez-le partir.</li></ul>`,
+  sg:['prioD','prioP','cedez','stop','rp','rpFin','giratoire','sensInvC','sensInvP']},
+ {t:'Les feux et l\'agent de police',s:'Rouge, orange, vert, clignotant',ic:'feuxD',
+  b:`<ul><li><b>Feu vert</b> : vous pouvez passer, si le croisement est libre (ne bloquez pas le croisement).</li>
+  <li><b>Feu orange fixe</b> : arrêtez-vous. Sauf si vous êtes trop près et que freiner est dangereux.</li>
+  <li><b>Feu rouge</b> : arrêt obligatoire à la ligne. Passer au rouge = 4 points en moins.</li>
+  <li><b>Feu orange qui clignote</b> : vous pouvez passer, mais doucement. Respectez les panneaux et la priorité.</li>
+  <li><b>Flèche orange qui clignote</b> à côté d'un feu rouge : vous pouvez aller dans le sens de la flèche, en laissant passer les piétons et les autres.</li></ul>
+  <p><b>L'agent de police</b> est plus fort que les feux et les panneaux :</p>
+  <ul><li>Agent <b>de face ou de dos</b> : arrêtez-vous.</li><li>Agent <b>de profil</b> (de côté) : vous pouvez passer.</li><li>Agent avec le <b>bras levé</b> : attention, arrêt pour tout le monde (sauf ceux déjà dans le croisement).</li></ul>`,
+  sg:['feuxD']},
+ {t:'Les lignes au sol',s:'Continue, discontinue, jaune',ic:'sensU',
+  b:`<ul><li><b>Ligne continue</b> (sans espace) : interdit de la toucher ou de la traverser.</li>
+  <li><b>Ligne discontinue</b> (des traits avec des espaces) : on peut la traverser pour dépasser ou tourner, si c'est sans danger.</li>
+  <li>Ligne discontinue avec des <b>espaces plus petits</b> : attention, une ligne continue arrive bientôt. Ne commencez pas un dépassement.</li>
+  <li><b>Flèches de rabattement</b> (flèches en biais au milieu de la route) : revenez vite à droite, une ligne continue arrive.</li>
+  <li><b>Ligne stop</b> (large et continue) : arrêt complet ici. <b>Ligne cédez-le-passage</b> (traits) : on s'arrête ici seulement si quelqu'un arrive.</li>
+  <li><b>Lignes jaunes</b> : marquage temporaire (travaux). Elles sont plus fortes que les lignes blanches.</li>
+  <li>Ligne jaune sur le bord du trottoir : <b>continue</b> = arrêt et stationnement interdits ; <b>discontinue</b> = stationnement interdit.</li>
+  <li><b>Bande d'arrêt d'urgence</b> (à droite sur l'autoroute) : seulement en cas de panne ou d'urgence.</li></ul>`,
+  sg:['trav']},
+ {t:'Dépasser (doubler)',s:'Quand c\'est permis et quand c\'est interdit',ic:'depInt',
+  b:`<p>On dépasse <b>par la gauche</b>. Avant : regarder le rétroviseur, <b>l'angle mort</b> (tourner la tête), mettre le clignotant.</p>
+  <ul><li>On peut dépasser <b>par la droite</b> seulement si le véhicule devant tourne à gauche (et s'il a mis son clignotant), ou un tramway.</li>
+  <li><b>Interdit de dépasser</b> : ligne continue, virage sans visibilité, haut d'une côte, croisement où vous n'êtes pas prioritaire, panneau « interdiction de dépasser ».</li>
+  <li>Laisser de l'espace sur le côté pour un <b>vélo</b> ou un <b>piéton</b> : <b>1 mètre en ville</b>, <b>1,5 mètre hors ville</b>.</li>
+  <li>Quand quelqu'un vous dépasse : ne roulez pas plus vite, serrez à droite.</li></ul>`,
+  sg:['depInt','depIntPL','finDep']},
+ {t:'Distances de sécurité et d\'arrêt',s:'Garder de l\'espace devant soi',ic:'dist70',
+  b:`<p>Il faut laisser <b>au moins 2 secondes</b> entre vous et le véhicule devant.</p>
+  <p><b>Astuce</b> : le véhicule devant passe à côté d'un arbre. Dites « un crocodile, deux crocodiles ». Vous ne devez pas arriver à l'arbre avant d'avoir fini.</p>
+  <div class="nums"><div><b>2 s</b>distance minimum</div><div><b>2 traits</b>sur autoroute (ligne de droite)</div><div><b>×1,5</b>distance d'arrêt sous la pluie</div></div>
+  <p><b>Distance d'arrêt</b> = distance pendant le temps de réaction (environ 1 seconde) + distance de freinage.</p>
+  <p>Calcul facile sur route sèche : <b>(vitesse ÷ 10) × (vitesse ÷ 10)</b>.</p>
+  <div class="tbl"><table><tr><th>Vitesse</th><th>Route sèche</th><th>Route mouillée</th></tr>
+  <tr><td>50 km/h</td><td>environ 25 m</td><td>environ 38 m</td></tr><tr><td>90 km/h</td><td>environ 81 m</td><td>environ 122 m</td></tr><tr><td>130 km/h</td><td>environ 169 m</td><td>environ 254 m</td></tr></table></div>
+  <p>La <b>fatigue</b>, <b>l'alcool</b>, le <b>téléphone</b> augmentent le temps de réaction : la distance d'arrêt devient plus longue.</p>`,
+  sg:['dist70']},
+ {t:'Alcool, drogue, fatigue, téléphone',s:'Le conducteur et son état',ic:'autres',
+  b:`<div class="nums"><div><b>0,5 g/L</b>alcool maximum dans le sang (permis normal)</div><div><b>0,2 g/L</b>jeune conducteur = en pratique 0 verre</div><div><b>2 h</b>faire une pause toutes les 2 heures</div></div>
+  <ul><li>0,5 g/L dans le sang = <b>0,25 mg/L</b> dans l'air soufflé (alcootest). 0,2 g/L = 0,10 mg/L.</li>
+  <li>Plus de 0,8 g/L : c'est un <b>délit</b> (tribunal, prison possible, permis suspendu).</li>
+  <li>Seul le <b>temps</b> fait baisser l'alcool. Le café, l'eau froide ou manger ne changent rien.</li>
+  <li><b>Drogue</b> (cannabis…) : interdit de conduire, même une petite quantité.</li>
+  <li><b>Médicaments</b> avec un pictogramme sur la boîte : <b>jaune</b> (niveau 1) soyez prudent ; <b>orange</b> (niveau 2) demandez au médecin ; <b>rouge</b> (niveau 3) ne conduisez pas.</li>
+  <li><b>Téléphone</b> : interdit de le tenir en main, interdit les écouteurs et oreillettes. Amende et <b>3 points</b> en moins.</li>
+  <li><b>Fatigue</b> : bâillements, yeux qui piquent, on oublie la route : arrêtez-vous et dormez 15-20 minutes.</li></ul>`},
+ {t:'Le permis à points',s:'12 points, permis probatoire',ic:'auto',
+  b:`<div class="nums"><div><b>6</b>points au départ (permis probatoire)</div><div><b>12</b>points au maximum</div><div><b>3 ans</b>de permis probatoire (2 ans avec conduite accompagnée)</div></div>
+  <ul><li>Chaque année sans infraction, vous gagnez des points : <b>+2 par an</b> (+3 par an avec conduite accompagnée).</li>
+  <li>Pendant le permis probatoire, le <b>disque « A »</b> est obligatoire à l'arrière de la voiture.</li>
+  <li>Exemples de points perdus : téléphone en main <b>3</b>, pas de ceinture <b>3</b>, feu rouge <b>4</b>, stop <b>4</b>, alcool entre 0,5 et 0,8 g/L <b>6</b>.</li>
+  <li>0 point = permis annulé.</li></ul>`},
+ {t:'S\'arrêter et se garer',s:'Arrêt, stationnement, interdictions',ic:'parking',
+  b:`<ul><li><b>L'arrêt</b> : la voiture s'arrête un court moment, le conducteur reste au volant ou tout près (exemple : déposer quelqu'un).</li>
+  <li><b>Le stationnement</b> : la voiture est garée, le conducteur part.</li>
+  <li>Interdit de s'arrêter ou de se garer : sur un <b>passage piéton</b>, un <b>trottoir</b>, une piste cyclable, un arrêt de bus, devant une entrée de garage, sur un pont, dans un virage, sur la bande d'arrêt d'urgence.</li>
+  <li>Plus de <b>7 jours</b> au même endroit = stationnement abusif (la fourrière peut prendre la voiture).</li>
+  <li>Places pour personnes handicapées : seulement avec la carte officielle.</li></ul>`,
+  sg:['statInt','arretInt','parking']},
+ {t:'L\'autoroute',s:'Entrer, rouler, panne',ic:'auto',
+  b:`<ul><li>Pour entrer : sur la <b>voie d'insertion</b>, accélérez pour prendre la vitesse des autres. Vous devez <b>laisser passer</b> les véhicules déjà sur l'autoroute.</li>
+  <li>Roulez sur la voie de <b>droite</b>. Les voies de gauche servent à dépasser.</li>
+  <li>Interdit : marche arrière, demi-tour, s'arrêter sur la bande d'arrêt d'urgence sans urgence.</li>
+  <li>Piétons, vélos, scooters 50 cm³, tracteurs : interdits.</li>
+  <li><b>En panne</b> : allumez les feux de détresse (warning), mettez le <b>gilet jaune avant de sortir</b>, sortez du côté droit, passez derrière la glissière. Appelez avec la borne orange (tous les 2 km) ou le <b>112</b>.</li>
+  <li>Bouchon devant vous : allumez les feux de détresse pour prévenir les autres.</li></ul>`,
+  sg:['auto','autoFin','express']},
+ {t:'La nuit, la pluie, le brouillard',s:'Les feux de la voiture et la météo',ic:'glis',
+  b:`<ul><li><b>Feux de position</b> (veilleuses) : pour être vu, pas pour voir. Seuls, ils ne suffisent pas pour rouler la nuit.</li>
+  <li><b>Feux de croisement</b> (codes) : la nuit en ville, et quand une voiture arrive en face ou quand vous suivez une voiture.</li>
+  <li><b>Feux de route</b> (pleins phares) : la nuit hors ville, quand personne n'est devant ou en face. Ils éblouissent les autres.</li>
+  <li><b>Feu de brouillard arrière</b> : seulement avec le <b>brouillard</b> ou la <b>neige</b>. Jamais pour la pluie (il éblouit).</li>
+  <li><b>Aquaplaning</b> : avec beaucoup d'eau, les pneus ne touchent plus la route. Ne freinez pas fort, ne tournez pas le volant, levez doucement le pied.</li>
+  <li><b>Neige / verglas</b> : roulez très doucement, en vitesse haute (3e), sans gestes brusques.</li></ul>`,
+  sg:['glis','chaines']},
+ {t:'Les autres usagers',s:'Piétons, vélos, motos, camions',ic:'pietonsI',
+  b:`<ul><li>Le <b>piéton</b> est prioritaire quand il est déjà sur la route ou quand il montre qu'il veut traverser au passage piéton.</li>
+  <li>Les <b>enfants</b>, les <b>personnes âgées</b> et les personnes avec une canne blanche ou un chien guide sont les plus fragiles : soyez très prudent.</li>
+  <li><b>Vélos et motos</b> sont petits : on ne les voit pas bien. Regardez dans <b>l'angle mort</b> avant de tourner ou de changer de voie.</li>
+  <li>Les <b>camions</b> et les <b>bus</b> ont de grands angles morts : si vous ne voyez pas leur rétroviseur, le chauffeur ne vous voit pas.</li>
+  <li>Avant d'ouvrir votre portière, regardez derrière : un vélo peut arriver.</li></ul>`,
+  sg:['pietonsI','pietonsD','enfants','cycl','oCyc']},
+ {t:'Les premiers secours',s:'Protéger, alerter, secourir',ic:'autres',
+  b:`<p>Devant un accident, retenez <b>P-A-S</b> :</p>
+  <ul><li><b>Protéger</b> : garez-vous après l'accident, warning, gilet jaune, triangle à au moins <b>30 m</b>. Ne fumez pas.</li>
+  <li><b>Alerter</b> : appelez les secours. Dites : où vous êtes (lieu exact), ce qui s'est passé, combien de blessés, leur état. Ne raccrochez pas le premier.</li>
+  <li><b>Secourir</b> : restez avec les blessés, parlez-leur, couvrez-les.</li></ul>
+  <div class="nums"><div><b>112</b>urgence (toute l'Europe)</div><div><b>15</b>SAMU (médecin)</div><div><b>17</b>police / gendarmerie</div><div><b>18</b>pompiers</div><div><b>114</b>par SMS (personnes sourdes)</div></div>
+  <ul><li>Ne déplacez pas un blessé, sauf danger immédiat (feu…).</li>
+  <li>N'enlevez <b>jamais le casque</b> d'un motard.</li>
+  <li>Blessé qui ne répond pas mais <b>respire</b> : le mettre en <b>PLS</b> (position latérale de sécurité, sur le côté).</li>
+  <li>Il ne respire pas : appelez, faites le <b>massage cardiaque</b> et utilisez un <b>défibrillateur</b> s'il y en a un.</li>
+  <li>Il saigne beaucoup : <b>appuyez fort</b> sur la plaie.</li></ul>`},
+ {t:'La voiture et ses équipements',s:'Pneus, voyants, contrôle',ic:'chaines',
+  b:`<ul><li>Obligatoires dans la voiture : <b>gilet jaune</b> (à portée de main) et <b>triangle</b>.</li>
+  <li>Pneus : profondeur minimum <b>1,6 mm</b>. Vérifiez la pression quand les pneus sont <b>froids</b>.</li>
+  <li>Voyants : <b>rouge</b> = danger, arrêtez-vous vite ; <b>orange</b> = problème, allez au garage bientôt ; <b>vert ou bleu</b> = information (un feu est allumé).</li>
+  <li><b>Contrôle technique</b> : la première fois 4 ans après l'achat neuf, puis tous les 2 ans.</li>
+  <li>Vérifiez souvent : huile, liquide de frein, liquide de refroidissement, lave-glace, les ampoules.</li></ul>`},
+ {t:'Passagers et enfants',s:'Ceinture, siège enfant',ic:'enfants',
+  b:`<ul><li>La <b>ceinture</b> est obligatoire pour tout le monde, devant et derrière.</li>
+  <li>Le conducteur est responsable si un passager de <b>moins de 18 ans</b> n'a pas sa ceinture.</li>
+  <li>Enfants de moins de <b>10 ans</b> : siège auto adapté à son poids et sa taille, à l'arrière.</li>
+  <li>Bébé à l'avant : seulement dans un siège <b>dos à la route</b> et avec l'<b>airbag désactivé</b>.</li>
+  <li>Ne laissez jamais un enfant ou un animal seul dans la voiture (chaleur).</li>
+  <li>Les bagages lourds doivent être bien attachés ou dans le coffre.</li></ul>`},
+ {t:'Écologie et conduite économique',s:'Consommer moins, polluer moins',ic:'vcons',
+  b:`<ul><li><b>Anticipez</b> : regardez loin devant, levez le pied tôt au lieu de freiner fort.</li>
+  <li>Passez vite la vitesse supérieure. Évitez les accélérations brusques.</li>
+  <li>Pneus bien gonflés = moins de carburant.</li>
+  <li>La climatisation et les objets sur le toit (coffre, vélos) font consommer plus.</li>
+  <li>Arrêtez le moteur si vous attendez longtemps.</li>
+  <li>La vignette <b>Crit'Air</b> montre si la voiture pollue beaucoup. Elle est obligatoire dans certaines villes.</li></ul>`},
+ {t:'Comment se passe l\'examen',s:'Conseils pour le jour J',ic:'stop',
+  b:`<ul><li>Il y a <b>40 questions</b>. Il faut <b>35 bonnes réponses</b> au minimum.</li>
+  <li>Chaque question a des photos ou une vidéo. Parfois il y a <b>plusieurs bonnes réponses</b> : il faut toutes les cocher.</li>
+  <li>Vous avez environ <b>20 secondes</b> par question. Vous ne pouvez pas revenir en arrière.</li>
+  <li>Le code réussi reste valable <b>5 ans</b> pour passer l'examen de conduite.</li>
+  <li>Prenez une pièce d'identité valide et votre convocation.</li>
+  <li><b>Conseil</b> : lisez lentement chaque réponse. Regardez bien la photo : panneaux, lignes, rétroviseurs, piétons.</li></ul>`}
+];
+function renderLessons(){const open=[...document.querySelectorAll('details.les[open]')].map(d=>d.id);
+$('#lessonList').innerHTML=L.map((l,i)=>`<details class="les" id="les${i}"${open.includes('les'+i)?' open':''}><summary><span class="ic">${SG[l.ic].s}</span><div><b>${l.t}</b>${A(ALB.l[i][0],'i')}<span>${l.s}</span></div></summary><div class="lb">${l.b}${alb?`<div class="box albx" lang="sq"><h4>Në shqip · ${ALB.l[i][0]}</h4>${ALB.l[i][2]}</div>`:''}${l.sg?`<p class="small"><b>Les panneaux de cette leçon</b>${alb?' · Tabelat e këtij mësimi':''} :</p><div class="mini">${l.sg.map(id=>`<button type="button" data-sign="${id}">${SG[id].s}<span>${SG[id].n}</span></button>`).join('')}</div>`:''}<div class="row">${spkBtn(l.t+'. '+l.b,'Écouter la leçon')}${trLink(l.t+'. '+l.b.replace(/<\/(li|p|tr|div)>/g,'. '))}</div></div></details>`).join('')}
+renderLessons();
+
+/* ---------- mots ---------- */
+const WORDS=[
+ ['Agglomération','Une ville ou un village. Elle commence au panneau avec le nom de la ville.','En agglomération, on roule à 50 km/h maximum.'],
+ ['Chaussée','La partie de la route où roulent les voitures (pas le trottoir).','Ne vous arrêtez pas sur la chaussée.'],
+ ['Accotement','Le bord de la route, à côté de la chaussée (herbe, terre).','Le piéton marche sur l\'accotement.'],
+ ['Voie','Une « file » de la route. Une autoroute a souvent 2 ou 3 voies.','Restez sur la voie de droite.'],
+ ['Intersection / carrefour','L\'endroit où deux routes se croisent.','À l\'intersection, la priorité est à droite.'],
+ ['Céder le passage','Laisser passer les autres avant vous.','Je cède le passage à la voiture qui vient de droite.'],
+ ['Être prioritaire','Avoir le droit de passer en premier.','Sur la route prioritaire, je passe en premier.'],
+ ['Dépasser / doubler','Passer devant un véhicule plus lent.','Je dépasse par la gauche.'],
+ ['Se rabattre','Revenir sur la voie de droite après un dépassement.','Après le dépassement, je me rabats.'],
+ ['Croiser','Passer à côté d\'un véhicule qui vient en face.','Je croise un camion : je serre à droite.'],
+ ['S\'insérer','Entrer dans une file de voitures (exemple : sur l\'autoroute).','Je m\'insère sur l\'autoroute.'],
+ ['Angle mort','La zone qu\'on ne voit pas dans les rétroviseurs. Il faut tourner la tête.','Avant de changer de voie, je regarde l\'angle mort.'],
+ ['Rétroviseur','Le petit miroir pour voir derrière.','Je regarde le rétroviseur avant de freiner.'],
+ ['Clignotant','La lumière orange pour montrer qu\'on va tourner.','Je mets le clignotant à droite.'],
+ ['Feux de détresse (warning)','Tous les clignotants allumés en même temps. Pour dire « danger ».','En panne, j\'allume les feux de détresse.'],
+ ['Feux de croisement (codes)','Les phares normaux pour la nuit.','Une voiture arrive en face : je mets les feux de croisement.'],
+ ['Feux de route (pleins phares)','Les phares très forts pour voir loin, hors ville.','Personne devant moi : je peux mettre les feux de route.'],
+ ['Éblouir','Faire mal aux yeux avec une lumière trop forte.','Les pleins phares éblouissent les autres.'],
+ ['Stationner','Garer sa voiture et la laisser.','Il est interdit de stationner sur le trottoir.'],
+ ['S\'arrêter (arrêt)','Immobiliser la voiture peu de temps, en restant à côté.','Je m\'arrête pour déposer un ami.'],
+ ['Immobiliser','Arrêter complètement (les roues ne tournent plus).','Au stop, j\'immobilise la voiture.'],
+ ['Ralentir','Rouler moins vite.','Je ralentis avant le virage.'],
+ ['Freiner','Appuyer sur la pédale de frein pour ralentir ou s\'arrêter.','Je freine doucement sur la neige.'],
+ ['Adhérence','Comment les pneus « tiennent » sur la route.','Sous la pluie, l\'adhérence est plus faible.'],
+ ['Chaussée glissante','Route où les pneus glissent (pluie, verglas).','Sur chaussée glissante, je ralentis.'],
+ ['Verglas','Glace très fine sur la route. On ne la voit pas bien.','En hiver le matin, attention au verglas.'],
+ ['Aquaplaning','Les pneus glissent sur l\'eau et ne touchent plus la route.','Pour éviter l\'aquaplaning, je ralentis sous la pluie.'],
+ ['Usager','Toute personne sur la route : piéton, cycliste, conducteur.','Les piétons sont des usagers vulnérables.'],
+ ['Vulnérable','Fragile, qui peut être blessé facilement.','Le cycliste est un usager vulnérable.'],
+ ['Cyclomoteur','Petit scooter ou mobylette (50 cm³).','Les cyclomoteurs sont interdits sur l\'autoroute.'],
+ ['Poids lourd','Un camion de plus de 3,5 tonnes.','Je reste loin derrière le poids lourd.'],
+ ['Gabarit','La taille d\'un véhicule.','Un véhicule de grand gabarit prend beaucoup de place.'],
+ ['Terre-plein central','La séparation au milieu de la route (béton, herbe).','Sur une route avec terre-plein central, 110 km/h.'],
+ ['Bande d\'arrêt d\'urgence','La voie à droite de l\'autoroute, seulement pour les urgences.','Je m\'arrête sur la bande d\'arrêt d\'urgence seulement en cas de panne.'],
+ ['Permis probatoire','Les 3 premières années du permis (2 avec conduite accompagnée). On a 6 points au début.','En permis probatoire, je mets le disque A.'],
+ ['Infraction','Une faute contre le code de la route.','Téléphoner en conduisant est une infraction.'],
+ ['Délit','Une faute grave, jugée au tribunal.','Conduire avec beaucoup d\'alcool est un délit.'],
+ ['Amende','L\'argent à payer quand on fait une faute.','Je paie une amende pour excès de vitesse.'],
+ ['Excès de vitesse','Rouler plus vite que la limite.','Un excès de vitesse fait perdre des points.'],
+ ['Alcoolémie','La quantité d\'alcool dans le sang.','L\'alcoolémie maximum est 0,5 g/L.'],
+ ['Somnolence','Envie de dormir.','En cas de somnolence, je m\'arrête.'],
+ ['Gyrophare','La lumière qui tourne sur la police, les pompiers, l\'ambulance.','Je vois un gyrophare bleu : je laisse passer.'],
+ ['Constat amiable','Le papier qu\'on remplit après un petit accident, avec l\'autre conducteur.','Après l\'accrochage, nous remplissons le constat amiable.'],
+ ['Assurance','Contrat obligatoire pour la voiture. Elle paie en cas d\'accident.','Sans assurance, on ne peut pas rouler.'],
+ ['Carte grise','Le papier officiel de la voiture (certificat d\'immatriculation).','La police demande le permis et la carte grise.']
+];
+function renderWords(){const q=norm($('#wq').value.trim());$('#wordList').innerHTML=WORDS.map((w,i)=>[...w,ALB.w[i]||['','']]).filter(w=>!q||norm(w.flat().join(' ')).includes(q)).map(([m,d,e,a])=>`<div class="word"><b>${m}</b>${A(a[0],'i')}<p>${d}${A(a[1])}</p><p><i>Exemple : ${e}</i></p><div class="row" style="margin-top:6px">${spkBtn(m+'. '+d+' Exemple : '+e)}${trLink(m+' : '+d)}</div></div>`).join('')||'<p class="lead">Aucun mot trouvé.</p>'};
+$('#wq').oninput=renderWords;renderWords();
+
+/* ---------- questions ---------- */
+// [image(id panneau), question, options, bonnes réponses (indices), explication]
+const QS=[
+ ['prioD','À la prochaine intersection, qui passe en premier ?',['Moi','Les véhicules qui viennent de ma droite','Les véhicules qui viennent de ma gauche'],[1],'Ce panneau annonce une priorité à droite. Vous laissez passer ceux qui viennent de droite.'],
+ ['stop','Au panneau stop, je dois :',['Ralentir seulement si une voiture arrive','M\'arrêter complètement à la ligne, toujours','Klaxonner'],[1],'Au stop, l\'arrêt est TOUJOURS obligatoire, même si la route est vide.'],
+ ['cedez','Au panneau « cédez le passage », la route est libre. Je peux :',['Passer sans m\'arrêter','Je dois obligatoirement m\'arrêter'],[0],'Avec « cédez le passage », on s\'arrête seulement si quelqu\'un arrive. Si c\'est libre, on passe.'],
+ ['agglo','Je passe ce panneau. Ma vitesse maximum est :',['30 km/h','50 km/h','70 km/h'],[1],'Entrée de ville = 50 km/h maximum, sauf autre panneau.'],
+ ['auto','Il pleut. Sur l\'autoroute, ma vitesse maximum est :',['130 km/h','110 km/h','90 km/h'],[1],'Sur l\'autoroute : 130 par temps sec, 110 sous la pluie.'],
+ ['auto','Je suis jeune conducteur (permis probatoire). Sur autoroute, par beau temps, je roule au maximum à :',['130 km/h','110 km/h','100 km/h'],[1],'Jeune conducteur : 110 km/h maximum sur autoroute.'],
+ ['v50','Il y a un brouillard épais : je vois à 40 mètres. Sur une route hors ville, ma vitesse maximum est :',['80 km/h','70 km/h','50 km/h'],[2],'Quand on voit à moins de 50 m, la vitesse maximum est 50 km/h partout.'],
+ ['autres','J\'ai le permis depuis 1 an. Mon alcoolémie maximum est :',['0,5 g/L de sang','0,2 g/L de sang','0,8 g/L de sang'],[1],'Permis probatoire : 0,2 g/L. En pratique : aucun verre d\'alcool.'],
+ ['autres','Pour faire baisser l\'alcool dans le sang, il faut :',['Boire un café','Attendre (du temps)','Manger beaucoup'],[1],'Seul le temps fait baisser l\'alcool.'],
+ ['autres','Au volant, je peux téléphoner :',['Avec le téléphone dans la main','Avec des écouteurs','Non, je dois m\'arrêter dans un endroit autorisé'],[2],'Téléphone en main et écouteurs sont interdits. Arrêtez-vous dans un endroit sûr pour téléphoner.'],
+ ['feuxD','Le feu passe à l\'orange. Je suis loin du feu. Je dois :',['Accélérer','M\'arrêter','Klaxonner'],[1],'Orange fixe = on s\'arrête, sauf si on est trop près pour s\'arrêter sans danger.'],
+ ['feuxD','Le feu orange clignote. Je dois :',['M\'arrêter obligatoirement','Passer avec prudence en respectant les priorités','Passer vite'],[1],'Orange clignotant = feu en panne ou éteint la nuit : on passe avec prudence et on respecte les priorités.'],
+ ['feuxD','Un agent de police est face à moi. Je dois :',['M\'arrêter','Passer'],[0],'Agent de face ou de dos = arrêt. Agent de profil = je passe.'],
+ ['giratoire','J\'arrive à un rond-point avec un panneau « cédez le passage ». Qui passe en premier ?',['Moi','Les voitures déjà dans le rond-point'],[1],'Les voitures déjà sur l\'anneau du rond-point passent avant vous.'],
+ ['giratoire','Pour sortir du rond-point, je mets :',['Le clignotant gauche','Le clignotant droit','Rien'],[1],'On met le clignotant à droite pour sortir.'],
+ ['depInt','Je peux dépasser par la droite :',['Une voiture qui tourne à gauche et a mis son clignotant','Une voiture lente sur l\'autoroute','Jamais'],[0],'On dépasse par la gauche. Par la droite : seulement un véhicule qui tourne à gauche, ou un tramway.'],
+ ['cycl','Je dépasse un cycliste hors agglomération. Je laisse sur le côté au moins :',['50 cm','1 m','1,5 m'],[2],'1 m en ville, 1,5 m hors ville.'],
+ ['depInt','Il est interdit de dépasser :',['Dans un virage sans visibilité','En haut d\'une côte','Quand il y a une ligne continue','Sur une ligne droite avec ligne discontinue'],[0,1,2],'Virage, haut de côte, ligne continue : dépassement interdit. Avec une ligne discontinue et une bonne visibilité, c\'est possible.'],
+ ['dist70','La distance de sécurité minimum avec la voiture devant est de :',['1 seconde','2 secondes','5 secondes'],[1],'2 secondes au minimum.'],
+ ['glis','Sous la pluie, la distance pour s\'arrêter :',['Est plus courte','Est la même','Est plus longue'],[2],'Sur route mouillée, la distance d\'arrêt est environ 1,5 fois plus longue.'],
+ ['statInt','Avec ce panneau, je peux :',['Me garer et partir','M\'arrêter un moment pour déposer quelqu\'un','Rien du tout'],[1],'Stationnement interdit (une barre) : l\'arrêt court reste possible.'],
+ ['arretInt','Avec ce panneau, je peux :',['M\'arrêter un moment','Me garer','Ni m\'arrêter ni me garer'],[2],'Une croix rouge = arrêt ET stationnement interdits.'],
+ ['sensInt','Ce panneau veut dire :',['Sens unique','Sens interdit : je ne peux pas entrer','Route fermée pour les piétons'],[1],'Rond rouge avec barre blanche = sens interdit.'],
+ ['sensU','Ce panneau veut dire :',['Sens interdit','Sens unique : tout le monde roule dans le même sens','Obligation de tourner'],[1],'Carré bleu avec flèche = sens unique (information).'],
+ ['rp','Je suis sur une route avec ce panneau. Aux croisements :',['Je suis prioritaire','Je laisse passer à droite'],[0],'Le losange jaune = route prioritaire.'],
+ ['rpFin','Ce panneau signifie :',['Fin de route prioritaire','Route prioritaire','Interdit de passer'],[0],'Losange barré = fin de la route prioritaire.'],
+ ['pietonsI','Un piéton attend au bord du passage piéton et veut traverser. Je dois :',['Passer vite avant lui','M\'arrêter pour le laisser traverser','Klaxonner'],[1],'Le piéton qui montre qu\'il veut traverser est prioritaire.'],
+ ['autres','Il y a un accident. Dans l\'ordre, je dois :',['Alerter, Protéger, Secourir','Protéger, Alerter, Secourir','Secourir, Protéger, Alerter'],[1],'P-A-S : Protéger, Alerter, Secourir.'],
+ ['autres','Le numéro d\'urgence européen est :',['112','911','114'],[0],'112 marche dans toute l\'Europe. 15 SAMU, 17 police, 18 pompiers.'],
+ ['autres','Un motard blessé est par terre avec son casque. Je :',['Enlève son casque','Laisse son casque','Lui donne à boire'],[1],'On n\'enlève jamais le casque d\'un motard. On ne donne pas à boire.'],
+ ['autres','Un blessé ne répond pas mais respire. Je le mets :',['Debout','Assis','En position latérale de sécurité (PLS)'],[2],'Inconscient qui respire = PLS, sur le côté.'],
+ ['auto','Je suis en panne sur l\'autoroute. Je dois :',['Mettre le gilet jaune avant de sortir','Rester dans la voiture','Allumer les feux de détresse','Passer derrière la glissière'],[0,2,3],'Warning, gilet avant de sortir, sortir à droite, se mettre derrière la glissière, appeler.'],
+ ['auto','Sur l\'autoroute, je peux faire une marche arrière :',['Oui, si j\'ai raté la sortie','Non, jamais'],[1],'Marche arrière et demi-tour sont interdits sur l\'autoroute.'],
+ ['auto','Sur la voie d\'insertion de l\'autoroute :',['Je suis prioritaire','Je laisse passer les véhicules sur l\'autoroute','J\'accélère pour prendre la vitesse des autres'],[1,2],'On accélère sur la voie d\'insertion, et on laisse passer ceux qui sont déjà sur l\'autoroute.'],
+ ['glis','Le feu de brouillard arrière s\'utilise :',['Quand il pleut','Quand il y a du brouillard','Quand il neige'],[1,2],'Feu de brouillard arrière : brouillard ou neige. Jamais pour la pluie.'],
+ ['glis','La nuit, une voiture arrive en face. Je mets :',['Les feux de route','Les feux de croisement','Les feux de position seulement'],[1],'Feux de croisement pour ne pas éblouir.'],
+ ['chaines','La profondeur minimum des sculptures des pneus est :',['0,5 mm','1,6 mm','5 mm'],[1],'1,6 mm minimum.'],
+ ['chaines','Un voyant rouge s\'allume sur le tableau de bord. Je :',['Continue normalement','M\'arrête dès que possible','Accélère'],[1],'Rouge = danger : arrêtez-vous vite, dans un endroit sûr.'],
+ ['enfants','Un enfant de 6 ans voyage en voiture. Il doit être :',['Sur les genoux d\'un adulte','Dans un siège auto adapté','Seul avec la ceinture adulte'],[1],'Moins de 10 ans : siège auto adapté.'],
+ ['enfants','Mon passager de 15 ans n\'attache pas sa ceinture. Qui est responsable ?',['Lui','Moi, le conducteur'],[1],'Pour un passager de moins de 18 ans, le conducteur est responsable.'],
+ ['auto','En permis probatoire, je commence avec :',['12 points','6 points','0 point'],[1],'Le jeune conducteur commence avec 6 points.'],
+ ['pnB','Les feux rouges clignotent au passage à niveau. Je :',['Passe vite','M\'arrête','Klaxonne pour prévenir le train'],[1],'Feux rouges clignotants au passage à niveau = arrêt obligatoire. Un train arrive.'],
+ ['tram','En général, le tramway :',['Est prioritaire','Doit me laisser passer'],[0],'Le tramway est presque toujours prioritaire.'],
+ ['autres','J\'entends une sirène et je vois un gyrophare bleu derrière moi. Je :',['Continue normalement','Facilite son passage (je serre à droite)','Accélère pour rester devant'],[1],'Les véhicules d\'urgence sont prioritaires : laissez-les passer.'],
+ ['autres','Je me sens fatigué au volant. Je dois :',['Ouvrir la fenêtre et continuer','M\'arrêter et faire une pause','Mettre la musique fort'],[1],'La seule solution contre la fatigue : s\'arrêter et se reposer.'],
+ ['autres','Une boîte de médicaments a un pictogramme rouge (niveau 3). Je :',['Peux conduire','Ne dois pas conduire'],[1],'Niveau 3 (rouge) = ne pas conduire.'],
+ ['vcons','Pour consommer moins de carburant :',['J\'anticipe et je freine moins','Je roule en première longtemps','Je garde des pneus bien gonflés'],[0,2],'Anticiper, passer vite les vitesses, pneus gonflés : on consomme moins.'],
+ ['virD','Avant un virage, je ralentis :',['Avant d\'entrer dans le virage','Au milieu du virage'],[0],'On ralentit AVANT le virage, en ligne droite.'],
+ ['descente','Dans une longue descente, je :',['Mets le point mort','Utilise une petite vitesse (frein moteur)','Freine sans arrêt'],[1],'Frein moteur avec une petite vitesse. Jamais au point mort.']
+,
+ ["tgInt","Avec ce panneau, à la prochaine intersection, je peux :",["Tourner à gauche","Aller tout droit","Tourner à droite"],[1,2],"Il est interdit de tourner à gauche. Tout droit et à droite sont possibles."],
+ ["demiTour","Ce panneau interdit :",["De faire demi-tour","De tourner à gauche","De stationner"],[0],"Flèche en U barrée = demi-tour interdit."],
+ ["oD","Ce panneau rond et bleu est :",["Une obligation","Une interdiction","Un conseil"],[0],"Rond bleu = obligation. Ici : tourner à droite."],
+ ["vcons","Le panneau carré bleu avec « 70 » veut dire :",["Je dois rouler à 70 km/h minimum","Vitesse conseillée de 70 km/h","Interdit de dépasser 70 km/h"],[1],"Carré bleu = indication : c'est un conseil, pas une obligation."],
+ ["vmin","Le panneau rond bleu avec « 30 » veut dire :",["Vitesse maximum 30 km/h","Vitesse minimum 30 km/h","Zone 30"],[1],"Rond bleu = obligation : rouler au moins à 30 km/h."],
+ ["zone30","Dans une zone 30, ma vitesse maximum est :",["20 km/h","30 km/h","50 km/h"],[1],"Zone 30 : 30 km/h maximum dans toutes les rues de la zone."],
+ ["aggloFin","Je sors de la ville. Sur une route normale (sans autre panneau), il fait beau. Ma vitesse maximum est :",["50 km/h","80 km/h","90 km/h"],[1],"Hors agglomération, sans panneau : 80 km/h."],
+ ["express","Sur une route à 2 voies séparées par un terre-plein, il pleut. Ma vitesse maximum est :",["110 km/h","100 km/h","80 km/h"],[1],"110 km/h par temps sec, 100 km/h sous la pluie."],
+ ["v90","Je suis jeune conducteur. Sur une route avec le panneau 90, je roule au maximum à :",["90 km/h","80 km/h","70 km/h"],[1],"Jeune conducteur : 80 km/h maximum sur ces routes."],
+ ["auto","Sur l'autoroute, je dépasse :",["Par la gauche","Par la droite","Par la bande d'arrêt d'urgence"],[0],"On dépasse toujours par la gauche. La bande d'arrêt d'urgence est seulement pour les urgences."],
+ ["auto","J'ai raté ma sortie sur l'autoroute. Je :",["Fais marche arrière sur la bande d'arrêt d'urgence","Continue jusqu'à la sortie suivante","M'arrête et fais demi-tour"],[1],"On continue jusqu'à la sortie suivante. Marche arrière et demi-tour sont interdits."],
+ ["auto","Il y a un bouchon devant moi sur l'autoroute. Pour prévenir les conducteurs derrière, j'allume :",["Les feux de route","Les feux de détresse (warning)","Le feu de brouillard arrière"],[1],"Feux de détresse pour signaler un ralentissement brusque ou un bouchon."],
+ ["autres","Je suis en panne sur une route. Je place le triangle :",["Juste derrière ma voiture","À au moins 30 m, du côté d'où viennent les voitures","Devant ma voiture"],[1],"Le triangle se met à au moins 30 m, du côté d'où arrivent les voitures, avec le gilet sur soi."],
+ ["autres","Je dois mettre le gilet jaune :",["Avant de sortir de la voiture","Après avoir posé le triangle","Seulement la nuit"],[0],"On met le gilet AVANT de sortir, de jour comme de nuit."],
+ ["autres","J'appelle les secours. Je dois dire :",["Le lieu exact de l'accident","Le nombre de blessés","La marque des voitures"],[0,1],"L'important : où, quoi, combien de blessés et leur état."],
+ ["autres","Un blessé saigne beaucoup du bras. Je :",["Appuie fort sur la plaie","Lui donne à boire","Le fais marcher"],[0],"Pour arrêter le sang : appuyer fort sur la plaie."],
+ ["autres","Une voiture accidentée commence à brûler, un blessé est dedans. Je peux le déplacer :",["Oui, c'est un danger immédiat","Non, jamais"],[0],"On déplace un blessé seulement s'il y a un danger immédiat (feu…)."],
+ ["pietonsI","Un piéton est déjà en train de traverser, hors du passage piéton. Je :",["Klaxonne","Le laisse traverser","Passe derrière lui sans ralentir"],[1],"Un piéton déjà engagé sur la route est prioritaire, même hors du passage."],
+ ["enfants","Un ballon roule sur la route devant moi. Je pense :",["Un enfant peut courir derrière","Rien de spécial"],[0],"Un ballon annonce souvent un enfant : ralentissez, soyez prêt à freiner."],
+ ["pietonsI","Une personne avec une canne blanche veut traverser. Je :",["M'arrête et la laisse passer","Klaxonne pour la prévenir","Passe vite"],[0],"La canne blanche signale une personne aveugle ou qui voit mal : arrêtez-vous."],
+ ["cycl","Je veux tourner à droite. Un cycliste roule tout droit à ma droite. Je :",["Tourne vite avant lui","Le laisse passer d'abord","Klaxonne"],[1],"Regardez l'angle mort et laissez passer le cycliste qui va tout droit."],
+ ["oCyc","Avec ma voiture, sur une piste cyclable, je peux :",["Rouler","Me garer","Ni rouler ni me garer"],[2],"Piste cyclable = réservée aux vélos."],
+ ["plInt","Je roule derrière un camion et je ne vois pas ses rétroviseurs. Cela veut dire :",["Le chauffeur ne me voit pas","Tout va bien"],[0],"Si vous ne voyez pas ses rétroviseurs, vous êtes dans son angle mort. Laissez plus de distance."],
+ ["autres","En ville, un bus met son clignotant pour quitter son arrêt. Je :",["Le laisse partir","Accélère pour passer avant"],[0],"En agglomération, on doit laisser partir le bus qui quitte son arrêt."],
+ ["sensInvC","Avec ce panneau, une voiture arrive en face dans le passage étroit. Je :",["Passe en premier","La laisse passer"],[1],"Flèche rouge de mon côté = je cède le passage à ceux d'en face."],
+ ["sensInvP","Avec ce panneau, dans le passage étroit :",["Je suis prioritaire","Je cède le passage"],[0],"Carré bleu avec ma flèche blanche = je passe en premier."],
+ ["prioP","Avec ce panneau, au prochain croisement seulement :",["Je suis prioritaire","Je cède le passage à droite"],[0],"Ce panneau donne la priorité pour UN croisement seulement."],
+ ["prioD","Je sors d'un parking pour aller sur la route. Je :",["Suis prioritaire","Laisse passer tout le monde"],[1],"En sortant d'un parking, d'un garage ou d'un chemin de terre, on cède le passage à tous."],
+ ["feuxD","Le feu est vert, mais la voiture devant moi est bloquée au milieu du croisement. Je :",["Avance quand même","Attends avant la ligne","Klaxonne"],[1],"On n'entre pas dans un croisement si on risque de le bloquer."],
+ ["feuxD","L'agent de police lève le bras. Je :",["M'arrête","Continue"],[0],"Bras levé = arrêt pour tous, sauf ceux déjà dans le croisement."],
+ ["feuxD","Le feu est rouge, mais un agent de police me fait signe de passer. Je :",["Obéis à l'agent et je passe","Reste arrêté car le feu est rouge"],[0],"Les ordres de l'agent sont plus forts que les feux et les panneaux."],
+ ["trav","Sur la route, il y a des lignes blanches et des lignes jaunes. Je suis :",["Les lignes blanches","Les lignes jaunes"],[1],"Lignes jaunes = travaux. Elles remplacent les lignes blanches."],
+ ["depInt","La ligne au milieu de la route est continue. Je peux la franchir pour dépasser :",["Oui, si la route est libre","Non"],[1],"Ligne continue = interdit de la franchir."],
+ ["depInt","Je vois des flèches blanches en biais au milieu de la route. Cela veut dire :",["Une ligne continue arrive, je me rabats","Je peux dépasser"],[0],"Les flèches de rabattement annoncent une ligne continue."],
+ ["depInt","Avant de dépasser, je dois :",["Regarder le rétroviseur","Regarder l'angle mort","Mettre le clignotant gauche","Klaxonner"],[0,1,2],"Rétroviseur, angle mort, clignotant : toujours avant de dépasser."],
+ ["depInt","Une voiture me dépasse. Je :",["Accélère","Garde ma vitesse ou ralentis, et je serre à droite"],[1],"Il est interdit d'accélérer quand on se fait dépasser."],
+ ["statInt","Je peux me garer :",["Sur un passage piéton","Sur le trottoir","Sur une place de parking autorisée"],[2],"Passage piéton et trottoir : stationnement interdit."],
+ ["parking","Ma voiture est garée au même endroit dans la rue depuis 8 jours. C'est :",["Autorisé","Un stationnement abusif"],[1],"Plus de 7 jours au même endroit = stationnement abusif."],
+ ["arretInt","Il y a une ligne jaune continue au bord du trottoir. Je peux :",["M'arrêter","Me garer","Ni m'arrêter ni me garer"],[2],"Ligne jaune continue = arrêt et stationnement interdits."],
+ ["cycl","Avant d'ouvrir ma portière côté rue, je :",["Regarde derrière (rétroviseur et angle mort)","Ouvre vite"],[0],"Un vélo ou une moto peut arriver : regardez avant d'ouvrir."],
+ ["autres","Je quitte ma voiture. Je dois :",["Couper le moteur","Serrer le frein à main","Laisser la clé dedans"],[0,1],"Moteur coupé, frein à main serré, voiture fermée à clé."],
+ ["enfants","Il fait chaud. Je laisse mon enfant seul dans la voiture 10 minutes :",["C'est possible si les fenêtres sont un peu ouvertes","Jamais : c'est très dangereux"],[1],"Dans une voiture au soleil, la température monte très vite."],
+ ["enfants","Je mets un siège bébé « dos à la route » à l'avant. Je dois :",["Désactiver l'airbag passager","Laisser l'airbag activé"],[0],"Avec un siège bébé dos à la route à l'avant, l'airbag passager doit être désactivé."],
+ ["autres","J'ai bu 2 verres il y a 30 minutes. Je me sens bien. Je :",["Peux conduire","Ne conduis pas : j'attends ou je fais un alcootest"],[1],"Se sentir bien ne veut pas dire avoir moins de 0,5 g/L. En cas de doute, on ne conduit pas."],
+ ["autres","Je fais un long voyage en voiture. Je fais une pause :",["Toutes les 2 heures","Toutes les 5 heures","Seulement à l'arrivée"],[0],"Une pause toutes les 2 heures environ."],
+ ["autres","Le GPS est fixé sur un support. Je :",["Le règle en roulant","Le règle avant de partir ou à l'arrêt"],[1],"On règle le GPS avant de partir ou quand la voiture est arrêtée."],
+ ["glis","Il pleut beaucoup. La voiture semble flotter et le volant devient léger. C'est :",["L'aquaplaning","Le verglas"],[0],"Aquaplaning : levez doucement le pied, ne freinez pas fort, tenez le volant droit."],
+ ["glis","Il fait froid le matin (moins de 3 °C). Sur la route, il y a peut-être :",["Du verglas","De l'aquaplaning"],[0],"Par temps froid, attention au verglas, surtout sur les ponts et à l'ombre."],
+ ["glis","La nuit, les phares d'une voiture en face m'éblouissent. Je :",["Regarde le bord droit de la route et je ralentis","Mets mes pleins phares aussi"],[0],"Regardez à droite (le bord de la route) et ralentissez. Ne répondez pas avec vos pleins phares."],
+ ["chaines","Un voyant orange s'allume. Je :",["M'arrête immédiatement sur la route","Continue et je vais bientôt au garage"],[1],"Orange = problème à réparer bientôt. Rouge = arrêt rapide."],
+ ["chaines","Je vérifie la pression des pneus :",["Quand les pneus sont froids","Juste après un long trajet"],[0],"La pression se vérifie quand les pneus sont froids."],
+ ["chaines","Le contrôle technique d'une voiture achetée neuve se fait la première fois :",["Après 1 an","Après 4 ans","Jamais"],[1],"La première fois après 4 ans, puis tous les 2 ans."],
+ ["vcons","La vignette Crit'Air montre :",["Si la voiture pollue beaucoup ou peu","Que la voiture est assurée"],[0],"Crit'Air classe les véhicules selon leur pollution."],
+ ["auto","En permis probatoire, je dois mettre à l'arrière de la voiture :",["Le disque « A »","Un autocollant « L »","Rien"],[0],"Le disque « A » est obligatoire pendant le permis probatoire."],
+ ["auto","Je conduis avec le téléphone dans la main. Je perds :",["1 point","3 points","6 points"],[1],"Téléphone tenu en main = 3 points en moins."],
+ ["descente","En montagne, sur une route étroite en pente, je croise un véhicule et c'est difficile. En général, c'est le véhicule qui DESCEND qui doit :",["Reculer si c'est nécessaire","Passer en premier"],[0],"En montagne, le véhicule qui descend doit manœuvrer (reculer) pour laisser passer celui qui monte, sauf si c'est plus facile pour l'autre."],
+ ["pnSB","Il y a un bouchon. Si j'avance, ma voiture va rester sur les rails du passage à niveau. Je :",["Avance sur les rails","Attends avant le passage à niveau"],[1],"Ne vous engagez jamais sur les rails si vous ne pouvez pas sortir de l'autre côté."]
+,
+ ["auto","Sur l'autoroute, je roule normalement :",["Sur la voie de droite","Sur la voie du milieu","Sur la voie de gauche"],[0],"On roule à droite. Les autres voies servent à dépasser."],
+ ["auto","Sur l'autoroute, sont interdits :",["Les piétons","Les vélos","Les scooters 50 cm³","Les grosses motos"],[0,1,2],"Piétons, vélos, cyclomoteurs (50 cm³) et tracteurs sont interdits. Les grosses motos sont autorisées."],
+ ["auto","Il fait beau. Sur l'autoroute, sur la voie de gauche, je dois rouler au minimum à :",["50 km/h","80 km/h","110 km/h"],[1],"Voie de gauche, par beau temps : 80 km/h minimum."],
+ ["auto","Sur l'autoroute, pour garder une bonne distance avec le véhicule devant, je laisse au moins :",["1 trait de la ligne de droite","2 traits de la ligne de droite"],[1],"2 traits de la ligne de bord (environ 2 secondes ou plus)."],
+ ["auto","Je peux m'arrêter sur la bande d'arrêt d'urgence :",["Pour téléphoner","En cas de panne","Pour me reposer"],[1],"Seulement en cas de panne ou d'urgence. Pour se reposer : une aire de repos."],
+ ["auto","Sur l'autoroute, les bornes orange d'appel d'urgence sont environ tous les :",["500 m","2 km","10 km"],[1],"Environ tous les 2 km. On peut aussi appeler le 112."],
+ ["auto","En panne sur l'autoroute, mes passagers :",["Restent dans la voiture","Sortent par la droite et vont derrière la glissière"],[1],"Tout le monde sort côté droit avec le gilet et se met derrière la glissière de sécurité."],
+ ["auto","Pour sortir de l'autoroute, je :",["Ralentis fort sur la voie de droite avant la sortie","Mets le clignotant droit, puis ralentis sur la voie de sortie"],[1],"Clignotant, je prends la voie de sortie, puis je ralentis sur cette voie, pas avant."],
+ ["auto","Sur l'autoroute, je me sens fatigué. Je :",["M'arrête sur une aire de repos","M'arrête sur la bande d'arrêt d'urgence"],[0],"Pour se reposer, on utilise les aires de repos ou de service."],
+ ["auto","Sur la voie d'insertion, il y a beaucoup de voitures sur l'autoroute. Je :",["Force le passage","Adapte ma vitesse et attends un espace libre pour m'insérer"],[1],"On s'insère dans un espace libre, sans obliger les autres à freiner."],
+ ["autres","J'arrive le premier sur un accident. La première chose à faire :",["Protéger : me garer et allumer les feux de détresse","Sortir les blessés des voitures"],[0],"D'abord protéger, pour éviter un deuxième accident."],
+ ["autres","Pour protéger le lieu d'un accident, je gare ma voiture :",["Avant l'accident, au milieu de la route","Après l'accident, en dehors de la route"],[1],"On se gare après l'accident, hors de la route, pour ne pas créer un nouveau danger."],
+ ["autres","Pour alerter les secours, je peux appeler :",["Le 112","Le 15","Le 18","Le 114 par SMS si je ne peux pas parler"],[0,1,2,3],"112, 15 (SAMU), 18 (pompiers) et 114 par SMS : tous ces numéros marchent."],
+ ["autres","Au téléphone avec les secours, je raccroche :",["Le premier, quand j'ai tout dit","Quand les secours me disent de raccrocher"],[1],"On attend que les secours raccrochent : ils peuvent encore avoir des questions."],
+ ["autres","Un blessé ne respire pas. Je :",["Le mets en PLS","Appelle les secours et commence le massage cardiaque","Attends sans rien faire"],[1],"Pas de respiration : alerter, masser le cœur, utiliser un défibrillateur."],
+ ["autres","Un défibrillateur peut être utilisé :",["Par tout le monde : il explique à voix haute quoi faire","Seulement par un médecin"],[0],"Le défibrillateur parle et explique quoi faire : tout le monde peut l'utiliser."],
+ ["autres","Un blessé est conscient et il a froid. Je :",["Le couvre et lui parle","Lui donne de l'alcool pour le réchauffer"],[0],"On couvre le blessé et on le rassure. On ne lui donne rien à boire ni à manger."],
+ ["autres","Après un accident, il ne faut pas :",["Fumer près des voitures","Mettre le gilet jaune","Allumer les feux de détresse"],[0],"Ne fumez pas : il peut y avoir de l'essence par terre."],
+ ["autres","Petit accident sans blessé avec une autre voiture. Nous remplissons :",["Le constat amiable","Rien"],[0],"Le constat amiable sert aux assurances. Chaque conducteur garde un exemplaire."],
+ ["autres","Petit accident sans blessé. Les voitures bloquent la circulation. Nous :",["Les laissons au milieu de la route","Prenons des photos, puis les mettons sur le côté"],[1],"Sans blessé, on libère la route pour éviter un autre accident."]
+].map(([img,q,o,ok,e],i)=>({id:'q'+i,img,q,o,ok,e,al:ALB.q[i]}));
+/* thèmes : une lettre par question, dans l'ordre */
+const THM=('ppp'+'vvvv'+'ddd'+'ccc'+'pp'+'c'+'u'+'cc'+'m'+'cccc'+'pp'+'u'+'ssss'+'aaa'+'mmmmmm'+'d'+'ppp'+'dd'+'m'+'cc'+'ccc'+'vvvvvv'+'aaa'+'sssss'+'uuuuuuu'+'pppp'+'ccccccccccc'+'u'+'mmm'+'ddd'+'mmmmmmm'+'dd'+'c'+'p'+'aaaaaaaaaa'+'ssssssssss');
+QS.forEach((q,i)=>q.th=THM[i]);
+const THEMES=[
+ ['p','Priorités et croisements','Përparësitë dhe kryqëzimet','prioD'],
+ ['v','Les vitesses','Shpejtësitë','v50'],
+ ['c','Feux, lignes, dépasser, se garer','Semaforë, vija, parakalim, parkim','depInt'],
+ ['a','L\'autoroute','Autostrada','auto'],
+ ['d','Le conducteur : alcool, fatigue, permis','Shoferi: alkool, lodhje, patentë','autres'],
+ ['u','Piétons, vélos et autres usagers','Këmbësorë, biçikleta dhe të tjerë','pietonsI'],
+ ['s','Accident, panne, premiers secours','Aksident, defekt, ndihma e parë','travAutres'],
+ ['m','La voiture, la météo, les passagers','Makina, moti, pasagjerët','glis']];
+
+/* questions automatiques sur les panneaux */
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const signQ=s=>{const others=shuffle(SIGNS.filter(x=>x.id!==s.id&&x.n!==s.n)).sort((a,b)=>(b.cat===s.cat)-(a.cat===s.cat)).slice(0,2);const o=shuffle([s,...others]);const a=AS(s.id);return{id:'s_'+s.id,img:s.id,q:'Que veut dire ce panneau ?',o:o.map(x=>x.n),ok:[o.indexOf(s)],e:s.n+' : '+s.d+(s.a!=='—'?' '+s.a:''),al:['Çfarë do të thotë kjo tabelë?',o.map(x=>AS(x.id)[0]),a[0]+': '+a[1]+(a[2]?' '+a[2]:'')]}};
+
+/* ---------- quiz ---------- */
+let Q=null;
+const best=store.get('best',{});
+function quizHome(){
+ Q=null;
+ const c=(k,t,d,ic)=>`<button class="tile" type="button" data-start="${k}"><span class="ic">${SG[ic].s}</span><div><b>${t}</b><span>${d}${best[k]!=null?` — meilleur score : ${best[k]}`:''}</span></div></button>`;
+ $('#quizBox').innerHTML=`<h2>Quiz</h2><p class="lead">Touchez une ou plusieurs réponses, puis « Valider ». Parfois il y a plusieurs bonnes réponses, comme à l'examen.</p>
+ <div class="tiles">${c('pan','Quiz panneaux','10 panneaux au hasard','v50')}${c('rev','Panneaux à revoir','Seulement ceux que vous ne connaissez pas encore','autres')}${c('sit','Quiz situations','10 questions sur les règles','prioD')}${c('exam','Examen blanc','40 questions, il faut 35 bonnes réponses','stop')}</div>
+ <h3 style="margin-top:30px">Par thème${alb?' · Sipas temës':''}</h3>
+ <p class="small">Pour réviser un sujet à la fois. 10 questions au hasard dans le thème.${alb?' · Për të përsëritur një temë në një kohë.':''}</p>
+ <div class="tiles">${THEMES.map(([k,t,ta,ic])=>{const n=QS.filter(q=>q.th===k).length,key='t'+k;return `<button class="tile" type="button" data-start="${key}"><span class="ic">${SG[ic].s}</span><div><b>${t}</b>${A(ta,'i')}<span>${n} questions${best[key]!=null?` — meilleur score : ${best[key]}`:''}</span></div></button>`}).join('')}</div>`;
+}
+$('#quizBox').addEventListener('click',e=>{const s=e.target.closest('[data-start]');if(s)startQuiz(s.dataset.start)});
+function startQuiz(k){let list;
+ if(k[0]==='t'&&k.length===2)list=shuffle(QS.filter(q=>q.th===k[1])).slice(0,10);else
+ if(k==='pan')list=shuffle(SIGNS).slice(0,10).map(signQ);
+ else if(k==='rev'){const r=SIGNS.filter(s=>!known.has(s.id));list=shuffle(r.length?r:SIGNS).slice(0,10).map(signQ)}
+ else if(k==='sit')list=shuffle(QS).slice(0,10);
+ else list=shuffle([...shuffle(QS).slice(0,28),...shuffle(SIGNS).slice(0,12).map(signQ)]);
+ Q={k,list,i:0,sel:new Set(),done:false,good:0,errs:[]};drawQ();location.hash='quiz';window.scrollTo(0,0)}
+const eq=(a,b)=>a.size===b.length&&b.every(x=>a.has(x));
+function drawQ(){const q=Q.list[Q.i],n=Q.list.length,multi=q.ok.length>1;
+ const full=q.q+' '+q.o.map((o,j)=>'Réponse '+'ABCD'[j]+' : '+o+'.').join(' ');
+ $('#quizBox').innerHTML=`<div class="row" style="justify-content:space-between;align-items:center;margin:0"><b>Question ${Q.i+1} / ${n}</b><button class="spk" type="button" id="qStop">Arrêter le quiz</button></div>
+ <div class="bar"><i style="width:${Q.i/n*100}%"></i></div>
+ <div class="qimg">${SG[q.img].s}</div>
+ <div class="qtext">${q.q}${A(q.al[0])}</div>
+ <div class="row" style="margin:0">${spkBtn(full,'Écouter la question')}${trLink(full)}</div>
+ ${multi?`<p class="small" style="margin:8px 0 0">Plusieurs bonnes réponses possibles.${alb?' · Mund të ketë disa përgjigje të sakta.':''}</p>`:''}
+ <div class="opts">${q.o.map((o,j)=>`<button class="opt" type="button" data-o="${j}" aria-pressed="${Q.sel.has(j)}"><span class="l">${'ABCD'[j]}</span><span>${o}${A(q.al[1][j],'i')}</span></button>`).join('')}</div>
+ <div id="fb"></div>
+ <div class="row"><button class="btn b" type="button" id="qGo" ${Q.sel.size?'':'disabled'}>Valider${alb?' · Konfirmo':''}</button></div>`;
+ $('#qStop').onclick=quizHome;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(Q.done)return;const j=+b.dataset.o;Q.sel.has(j)?Q.sel.delete(j):Q.sel.add(j);b.setAttribute('aria-pressed',Q.sel.has(j));$('#qGo').disabled=!Q.sel.size});
+ $('#qGo').onclick=()=>{if(!Q.done){check()}else next()};
+}
+function check(){const q=Q.list[Q.i];Q.done=true;const ok=eq(Q.sel,q.ok);if(ok)Q.good++;else Q.errs.push(q);
+ if(q.img&&q.id.startsWith('s_')){if(ok){/* rien */}}
+ document.querySelectorAll('.opt').forEach(b=>{const j=+b.dataset.o;if(q.ok.includes(j))b.classList.add('good');else if(Q.sel.has(j))b.classList.add('bad')});
+ const goodTxt=q.ok.map(j=>q.o[j]).join(' + ');
+ const goodAl=q.ok.map(j=>q.al[1][j]).join(' + ');
+ $('#fb').innerHTML=`<div class="fb ${ok?'good':'bad'}"><b class="t">${ok?'Bonne réponse !':'Pas tout à fait.'}${alb?(ok?' · Përgjigje e saktë!':' · Jo plotësisht.'):''}</b>${ok?'':`<p>La bonne réponse : <b>${goodTxt}</b>${A('Përgjigja e saktë: '+goodAl)}</p>`}<p style="margin:0">${q.e}${A(q.al[2])}</p><div class="row">${spkBtn((ok?'Bonne réponse. ':'La bonne réponse : '+goodTxt+'. ')+q.e,'Écouter l\'explication')}${trLink(q.e)}</div></div>`;
+ $('#qGo').textContent=Q.i+1<Q.list.length?'Question suivante'+(alb?' · Pyetja tjetër':''):'Voir mon résultat'+(alb?' · Rezultati':'');
+}
+function next(){Q.i++;Q.sel=new Set();Q.done=false;if(Q.i<Q.list.length){drawQ();window.scrollTo(0,0)}else result()}
+function result(){const n=Q.list.length,s=Q.good,exam=Q.k==='exam',pass=exam?s>=35:s/n>=.8;
+ const prev=best[Q.k];const val=`${s}/${n}`;if(prev==null||s>parseInt(prev)){best[Q.k]=val;store.set('best',best)}
+ const msg=exam?(pass?'Bravo ! Avec ce score, l\'examen est réussi.':'Il faut 35 bonnes réponses. Continuez, vous allez y arriver !'):(pass?'Très bien !':'Continuez à réviser, regardez les erreurs ci-dessous.');
+ $('#quizBox').innerHTML=`<h2>Résultat</h2><div class="res"><div class="score">${s}<span style="font-size:32px;color:var(--mut)">/${n}</span></div><div><span class="pill ${pass?'ok':'ko'}">${exam?(pass?'Examen réussi':'Examen pas réussi'):(pass?'Réussi':'À revoir')}</span><p style="margin-top:8px">${msg}</p>${spkBtn(`Vous avez ${s} bonnes réponses sur ${n}. ${msg}`)}</div></div>
+ ${Q.errs.length?`<h3 style="margin-top:24px">Mes erreurs à revoir</h3>${Q.errs.map(q=>`<div class="err">${SG[q.img].s}<div><b>${q.q}</b>${A(q.al[0],'i')}<p style="margin:.3em 0">Bonne réponse : <b>${q.ok.map(j=>q.o[j]).join(' + ')}</b>${A(q.ok.map(j=>q.al[1][j]).join(' + '),'i')}</p><p class="small" style="margin:0">${q.e}</p>${A(q.al[2])}</div></div>`).join('')}`:''}
+ <div class="row" style="margin-top:20px"><button class="btn" type="button" data-start="${Q.k}">Recommencer</button><button class="btn g" type="button" id="qHome">Autres quiz</button></div>`;
+ $('#qHome').onclick=quizHome;
+}
+quizHome();
+
+/* ---------- accueil tuiles & progression ---------- */
+$('#homeTiles').innerHTML=[['panneaux','Les panneaux',`${SIGNS.length} panneaux avec explication`,'cedez'],['lecons','Les leçons',`${L.length} leçons courtes`,'v50'],['quiz','Les quiz',`${QS.length} questions + examen blanc`,'stop'],['mots','Les mots difficiles',`${WORDS.length} mots expliqués`,'pietonsI']].map(([h,t,d,ic])=>`<a class="tile" href="#${h}"><span class="ic">${SG[ic].s}</span><div><b>${t}</b><span>${d}</span></div></a>`).join('');
+function updateProgress(){$('#progressLine').textContent=`Panneaux connus : ${known.size} sur ${SIGNS.length}.`+(best.exam?` Meilleur examen blanc : ${best.exam}.`:'')}
+updateProgress();
+setAlb();
+
+/* ---------- navigation ---------- */
+const VIEWS=['accueil','panneaux','lecons','quiz','mots'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'accueil';
+ document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ if(v==='panneaux')renderSigns();if(v==='accueil')updateProgress();
+ try{speechSynthesis.cancel()}catch(e){}
+}
+addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();
+}
+</script>
