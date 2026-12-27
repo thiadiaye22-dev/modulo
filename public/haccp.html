@@ -754,8 +754,12 @@ footer{color:var(--gris); font-size:11.5px; padding:24px}
   <section id="temperatures" class="onglet">
     <div class="carte" id="carte-releves-matin">
       <h2>☀️ Relevés du matin</h2>
-      <p style="font-size:13px; color:var(--gris); line-height:1.6;">
-        Passe devant chaque équipement, lis le thermomètre, <strong>corrige le chiffre si besoin</strong>, puis appuie sur <strong>✓</strong>.
+      <ol style="font-size:14px; line-height:1.7; margin:4px 0 8px 20px; font-weight:600;">
+        <li>Pour chaque équipement : lis le thermomètre, corrige le chiffre si besoin, appuie sur <strong>✓</strong>.</li>
+        <li>Écris ton nom en bas.</li>
+        <li>Appuie sur <strong>« Enregistrer »</strong> : tous les relevés cochés partent d'un coup.</li>
+      </ol>
+      <p style="font-size:12px; color:var(--gris); line-height:1.6;">
         Les chiffres en gris sont ceux du dernier relevé : ils ne sont <strong>jamais enregistrés sans ta vérification</strong>.
       </p>
       <div id="rm-resume" style="font-size:13px; font-weight:700; margin-top:8px;"></div>
@@ -766,9 +770,9 @@ footer{color:var(--gris); font-size:11.5px; padding:24px}
       </div>
     </div>
 
-    <div class="carte">
-      <h2>Relevé ponctuel</h2>
-      <div class="formulaire">
+    <details class="carte" id="carte-releve-ponctuel">
+      <summary style="cursor:pointer; font-weight:800; color:var(--vert); font-size:15px;">➕ Relevé ponctuel : un seul équipement, en dehors des relevés du matin</summary>
+      <div class="formulaire" style="margin-top:14px;">
         <div class="champ"><label>Équipement</label>
           <select id="temp-equipement">
             <option value="">— Sélectionner un équipement —</option>
@@ -782,8 +786,8 @@ footer{color:var(--gris); font-size:11.5px; padding:24px}
         <div class="champ"><label>Heure</label><input type="time" id="temp-heure"></div>
         <div class="champ"><label>Relevé par</label><input type="text" id="temp-personne" placeholder="Initiales / nom"></div>
       </div>
-      <button class="btn btn-principal" id="temp-ajouter">+ Enregistrer le relevé</button>
-    </div>
+      <button class="btn btn-principal" id="temp-ajouter">+ Enregistrer ce relevé</button>
+    </details>
 
     <div class="carte">
       <h2>Seuils de référence (normes HACCP)</h2>
