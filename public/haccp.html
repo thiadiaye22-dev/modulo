@@ -464,6 +464,22 @@ footer{color:var(--gris); font-size:11.5px; padding:24px}
 }
 
 /* ---------- Étiquettes imprimante (Brother QL) ---------- */
+/* ---------- Relevés du matin ---------- */
+#rappel-releves{display:none; background:#B83227; color:#fff; padding:10px 16px; font-size:14px; font-weight:700; align-items:center; gap:12px; flex-wrap:wrap}
+#rappel-releves.visible{display:flex}
+#rappel-releves button{background:#fff; color:#B83227; border:0; border-radius:8px; padding:6px 12px; font-weight:800; cursor:pointer}
+.rm-liste{display:flex; flex-direction:column; gap:6px; margin:10px 0 14px}
+.rm-ligne{display:grid; grid-template-columns:minmax(0,1fr) 96px 52px 96px; gap:8px; align-items:center; padding:8px 10px; border:1px solid var(--bordure); border-radius:10px; background:#fff}
+.rm-ligne.verifie{border-color:var(--vert); background:var(--vert-clair)}
+.rm-ligne.fait{opacity:.75; background:var(--gris-clair)}
+.rm-nom{font-weight:700; font-size:14px; min-width:0}
+.rm-nom small{display:block; font-weight:400; font-size:11px; color:var(--gris)}
+.rm-val{width:100%; padding:8px; font-size:16px; border:1px solid var(--bordure); border-radius:8px; text-align:center}
+.rm-val.suggestion{color:#9aa5a0; font-style:italic}
+.rm-ok{height:40px; border-radius:8px; border:2px solid var(--vert); background:#fff; color:var(--vert); font-size:18px; font-weight:900; cursor:pointer}
+.rm-ligne.verifie .rm-ok{background:var(--vert); color:#fff}
+.rm-fait{grid-column:2 / span 3; font-size:13px; color:var(--vert); font-weight:700}
+@media (max-width:560px){ .rm-ligne{grid-template-columns:minmax(0,1fr) 80px 46px} .rm-ligne .statut{grid-column:1 / -1; justify-self:start} }
 #zone-impression-etiq{display:none}
 .lbl{box-sizing:border-box; overflow:hidden; background:#fff; color:#000; font-family:Arial,Helvetica,sans-serif; line-height:1.15; display:flex; flex-direction:column; break-after:page; page-break-after:always}
 .lbl:last-child{break-after:auto; page-break-after:auto}
@@ -523,6 +539,8 @@ footer{color:var(--gris); font-size:11.5px; padding:24px}
   <h1>📋 Traçabilité HACCP — Restaurant Le Modulo</h1>
   <div style="display:flex; gap:8px; flex-wrap:wrap;"><div class="date" id="badge-sync" role="button" tabindex="0" title="Synchronisation entre appareils" style="cursor:pointer;">☁️ …</div><div class="date" id="jauge-memoire" title="Mémoire du navigateur utilisée par l'appli">Mémoire : —</div><div class="date" id="date-actuelle"></div></div>
 </header>
+
+<div id="rappel-releves" role="alert"><span id="rappel-releves-texte"></span><button type="button" id="rappel-releves-btn">Faire les relevés</button></div>
 
 <nav>
   <button class="onglet-btn active" data-onglet="aujourd-hui">✅ Aujourd'hui</button>
@@ -734,8 +752,22 @@ footer{color:var(--gris); font-size:11.5px; padding:24px}
 
   <!-- ===================== RELEVES TEMPERATURE ===================== -->
   <section id="temperatures" class="onglet">
+    <div class="carte" id="carte-releves-matin">
+      <h2>☀️ Relevés du matin</h2>
+      <p style="font-size:13px; color:var(--gris); line-height:1.6;">
+        Passe devant chaque équipement, lis le thermomètre, <strong>corrige le chiffre si besoin</strong>, puis appuie sur <strong>✓</strong>.
+        Les chiffres en gris sont ceux du dernier relevé : ils ne sont <strong>jamais enregistrés sans ta vérification</strong>.
+      </p>
+      <div id="rm-resume" style="font-size:13px; font-weight:700; margin-top:8px;"></div>
+      <div class="rm-liste" id="rm-liste"></div>
+      <div class="formulaire" style="align-items:end;">
+        <div class="champ"><label for="rm-personne">Relevé par (obligatoire)</label><input type="text" id="rm-personne" placeholder="Initiales / nom"></div>
+        <div class="champ"><button class="btn btn-principal" id="rm-enregistrer" style="width:100%;">Enregistrer les relevés vérifiés</button></div>
+      </div>
+    </div>
+
     <div class="carte">
-      <h2>Nouveau relevé</h2>
+      <h2>Relevé ponctuel</h2>
       <div class="formulaire">
         <div class="champ"><label>Équipement</label>
           <select id="temp-equipement">
@@ -2433,7 +2465,131 @@ function rafraichirDateHeureReleve() {
   document.getElementById('temp-heure').value = heureLocale();
 }
 rafraichirDateHeureReleve();
-document.querySelector('[data-onglet="temperatures"]').addEventListener('click', () => { rafraichirDateHeureReleve(); majSelectEquipements(); });
+document.querySelector('[data-onglet="temperatures"]').addEventListener('click', () => { rafraichirDateHeureReleve(); majSelectEquipements(); afficherRelevesMatin(); });
+
+// ---- Relevés du matin : tous les équipements froid sur une page ----
+// Les valeurs proposées viennent du dernier relevé et ne sont enregistrées que si
+// quelqu'un a vérifié la ligne (✓ ou chiffre modifié).
+const HEURE_RAPPEL_RELEVES = 10;   // après 10 h, bandeau rouge si des relevés manquent
+const CLE_PREF_RELEVE_PAR = 'pref_releve_par';
+function equipementsAReleverMatin() {
+  return lireDonnees(CLE_EF).filter(e => e.nom && e.type !== 'Liaison chaude / Maintien');
+}
+function etatRelevesDuJour() {
+  const auj = isoLocal();
+  const releves = lireDonnees(CLE_TEMP);
+  const parEq = {};
+  releves.forEach(r => {
+    const cle = (r.date || '') + 'T' + (r.heure || '00:00');
+    if (!parEq[r.equipement] || cle > parEq[r.equipement].cle) parEq[r.equipement] = { cle, r };
+  });
+  const equipements = equipementsAReleverMatin();
+  const faits = equipements.filter(e => releves.some(r => r.equipement === e.nom && r.date === auj));
+  return { equipements, faits, dernier: nom => parEq[nom] && parEq[nom].r };
+}
+function afficherRelevesMatin() {
+  const liste = document.getElementById('rm-liste');
+  if (!liste) return;
+  const { equipements, faits, dernier } = etatRelevesDuJour();
+  const auj = isoLocal();
+  const releves = lireDonnees(CLE_TEMP);
+  if (!equipements.length) {
+    liste.innerHTML = '<p style="font-size:13px; color:var(--rouge);">Aucun équipement déclaré : ajoute tes frigos dans l\'onglet 🧊 Équipements Froid.</p>';
+    document.getElementById('rm-resume').textContent = '';
+    return;
+  }
+  liste.innerHTML = '';
+  equipements.forEach(e => {
+    const ligne = document.createElement('div');
+    ligne.className = 'rm-ligne';
+    ligne.dataset.eq = e.nom;
+    const duJour = releves.filter(r => r.equipement === e.nom && r.date === auj).sort((a, b) => (b.heure || '').localeCompare(a.heure || ''))[0];
+    const d = dernier(e.nom);
+    const nom = document.createElement('div');
+    nom.className = 'rm-nom';
+    nom.textContent = e.nom;
+    const info = document.createElement('small');
+    info.textContent = d ? `dernier : ${d.valeur} °C le ${formaterDate(d.date)}` : 'jamais relevé';
+    nom.appendChild(info);
+    ligne.appendChild(nom);
+    if (duJour) {
+      ligne.classList.add('fait');
+      const fait = document.createElement('div');
+      fait.className = 'rm-fait';
+      fait.textContent = `✅ ${duJour.valeur} °C à ${duJour.heure || '—'}${duJour.personne ? ' par ' + duJour.personne : ''}`;
+      ligne.appendChild(fait);
+    } else {
+      const val = document.createElement('input');
+      val.type = 'number'; val.step = '0.1'; val.inputMode = 'decimal'; val.className = 'rm-val';
+      val.setAttribute('aria-label', 'Température ' + e.nom);
+      if (d) { val.value = d.valeur; val.classList.add('suggestion'); }
+      const ok = document.createElement('button');
+      ok.type = 'button'; ok.className = 'rm-ok'; ok.textContent = '✓'; ok.title = 'Vérifié';
+      const statut = document.createElement('span');
+      statut.className = 'statut';
+      const majStatut = () => {
+        if (val.value === '' || isNaN(parseFloat(val.value))) { statut.textContent = '—'; statut.className = 'statut'; return; }
+        const s = statutTemperature(e.nom, val.value);
+        statut.textContent = s.texte; statut.className = 'statut ' + s.classe;
+      };
+      const verifier = (oui) => { ligne.classList.toggle('verifie', oui); if (oui) val.classList.remove('suggestion'); majResumeRelevesMatin(); };
+      val.addEventListener('input', () => { verifier(val.value !== ''); majStatut(); });
+      ok.addEventListener('click', () => {
+        if (val.value === '' || isNaN(parseFloat(val.value))) { val.focus(); return; }
+        verifier(!ligne.classList.contains('verifie'));
+      });
+      majStatut();
+      ligne.append(val, ok, statut);
+    }
+    liste.appendChild(ligne);
+  });
+  try { const n = localStorage.getItem(CLE_PREF_RELEVE_PAR) || localStorage.getItem('pref_etiq_realise_par'); if (n && !document.getElementById('rm-personne').value) document.getElementById('rm-personne').value = n; } catch (e) {}
+  majResumeRelevesMatin();
+}
+function majResumeRelevesMatin() {
+  const { equipements, faits } = etatRelevesDuJour();
+  const verifies = document.querySelectorAll('#rm-liste .rm-ligne.verifie').length;
+  document.getElementById('rm-resume').innerHTML = faits.length === equipements.length
+    ? '<span style="color:var(--vert);">✅ Tous les relevés du jour sont faits (' + faits.length + '/' + equipements.length + ').</span>'
+    : `Aujourd'hui : <strong>${faits.length}/${equipements.length}</strong> relevés faits · ${verifies} vérifié(s), prêt(s) à enregistrer`;
+  const btn = document.getElementById('rm-enregistrer');
+  btn.textContent = verifies ? `Enregistrer ${verifies} relevé(s) vérifié(s)` : 'Enregistrer les relevés vérifiés';
+  btn.disabled = !verifies;
+}
+document.getElementById('rm-enregistrer').addEventListener('click', () => {
+  const personne = document.getElementById('rm-personne').value.trim();
+  if (!personne) { alert('Indique qui a fait les relevés (champ « Relevé par »).'); document.getElementById('rm-personne').focus(); return; }
+  const lignes = [...document.querySelectorAll('#rm-liste .rm-ligne.verifie')];
+  if (!lignes.length) return;
+  const date = isoLocal(), heure = heureLocale();
+  const nouveaux = lignes.map(l => ({ id: genererId(), equipement: l.dataset.eq, valeur: l.querySelector('.rm-val').value, date, heure, personne }))
+    .filter(r => r.valeur !== '' && !isNaN(parseFloat(r.valeur)));
+  ecrireDonnees(CLE_TEMP, lireDonnees(CLE_TEMP).concat(nouveaux));
+  try { localStorage.setItem(CLE_PREF_RELEVE_PAR, personne); } catch (e) {}
+  afficherRelevesMatin(); afficherTemperatures(); majTableauBord(); majAujourdHui(); majRappelReleves();
+  const horsNorme = nouveaux.filter(r => statutTemperature(r.equipement, r.valeur).classe !== 'ok');
+  if (horsNorme.length) {
+    alert(`⚠️ ${horsNorme.length} relevé(s) hors norme :\n` + horsNorme.map(r => `• ${r.equipement} : ${r.valeur} °C`).join('\n') +
+      `\n\nVérifie l'équipement et note l'action corrective dans l'onglet 🚨 Non-conformités.`);
+  } else {
+    alert(`✅ ${nouveaux.length} relevé(s) enregistré(s), tous conformes.`);
+  }
+});
+
+// Bandeau rouge si les relevés du jour ne sont pas faits après l'heure limite
+function majRappelReleves() {
+  const b = document.getElementById('rappel-releves');
+  const { equipements, faits } = etatRelevesDuJour();
+  const manque = equipements.length && faits.length < equipements.length && new Date().getHours() >= HEURE_RAPPEL_RELEVES;
+  b.classList.toggle('visible', !!manque);
+  if (manque) document.getElementById('rappel-releves-texte').textContent =
+    `⚠️ Relevés de température du jour pas terminés : ${faits.length} sur ${equipements.length}.`;
+}
+document.getElementById('rappel-releves-btn').addEventListener('click', () => {
+  document.querySelector('[data-onglet="temperatures"]').click();
+  document.getElementById('carte-releves-matin').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+setInterval(majRappelReleves, 60000);
 
 // ===================== PLAN DE NETTOYAGE =====================
 const CLE_NET = 'haccp_nettoyage';
@@ -3430,6 +3586,8 @@ afficherEtiquettes();
 afficherNonConformites();
 afficherReceptions();
 majTableauBord();
+afficherRelevesMatin();
+majRappelReleves();
 
 // Rafraîchir les étiquettes et aujourd'hui à chaque ouverture
 document.querySelector('[data-onglet="etiquettes"]').addEventListener('click', afficherEtiquettes);
@@ -3505,6 +3663,7 @@ function rafraichirAffichage() {
   remplirOptionsMercuriale(); afficherMercurialePerso(); afficherEquipementsFroid(); majAujourdHui();
   afficherFriteuses(); afficherHistoriqueFriteuses(); afficherRefroidissement(); afficherAllergenes();
   afficherEtiquettes(); afficherNonConformites(); afficherReceptions(); majTableauBord(); majJaugeMemoire();
+  afficherRelevesMatin(); majRappelReleves();
 }
 document.getElementById('badge-sync').addEventListener('click', ouvrirModalSync);
 document.getElementById('badge-sync').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') ouvrirModalSync(); });
